@@ -2,7 +2,7 @@ import React from "react";
 import { View, Text, Button, StyleSheet } from "react-native";
 import { NavigationProp } from "@react-navigation/core";
 
-import { StackParamList } from "../App";
+import { StackParamList } from "../../App";
 import { decrement, increment } from "../redux/slices/counterSlice";
 import { useAppDispatch, useAppSelector } from "../util/hooks";
 import Github from "../components/Github";

@@ -1,13 +1,12 @@
 import React from "react";
 import { NavigationContainer } from "@react-navigation/native";
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { createStackNavigator } from "@react-navigation/stack";
 import { Provider } from "react-redux";
 import { QueryClient, QueryClientProvider } from "react-query";
-import { LogBox } from "react-native";
 
-import { store } from "./redux/stores/store";
-import HomeScreen from "./screens/Home";
-import DetailsScreen from "./screens/Detail";
+import { store } from "./src/redux/stores/store";
+import HomeScreen from "./src/screens/Home";
+import DetailsScreen from "./src/screens/Detail";
 
 export type StackParamList = {
   Home: undefined;
@@ -16,15 +15,14 @@ export type StackParamList = {
 
 const queryClient = new QueryClient();
 
-const Stack = createNativeStackNavigator();
-
-LogBox.ignoreLogs(["Setting a timer"]); // TODO: we can remove this after upgrading the react-native version to 65+
+const Stack = createStackNavigator<StackParamList>();
 
 const App = () => {
   return (
     <Provider store={store}>
       <QueryClientProvider client={queryClient}>
         <NavigationContainer>
+          {/* @ts-ignore TODO: temporarly disable because of types conflict */}
           <Stack.Navigator>
             <Stack.Screen name="Home" component={HomeScreen} />
             <Stack.Screen name="Details" component={DetailsScreen} />
