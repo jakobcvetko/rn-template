@@ -1,13 +1,13 @@
 import { NavigationProp } from "@react-navigation/core";
 import React from "react";
-import { View, Text, Button, StyleSheet } from "react-native";
-import { StackParamList } from "../../App";
+import { Button, StyleSheet, Text, View } from "react-native";
+import { StackParamList } from "../navgation/types";
 
-const DetailsScreen = ({
-  navigation,
-}: {
+interface DetailsScreenProps {
   navigation: NavigationProp<StackParamList>;
-}) => {
+}
+
+const DetailsScreen = ({ navigation }: DetailsScreenProps) => {
   return (
     <View style={styles.container}>
       <Text>Details Screen</Text>

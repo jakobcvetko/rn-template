@@ -1,18 +1,21 @@
-import React from "react";
-import { View, Text, Button, StyleSheet } from "react-native";
 import { NavigationProp } from "@react-navigation/core";
-
-import { StackParamList } from "../../App";
-import { decrement, increment } from "../redux/slices/counterSlice";
-import { useAppDispatch, useAppSelector } from "../util/hooks";
+import React from "react";
+import { Button, StyleSheet, Text, View } from "react-native";
 import Github from "../components/Github";
+import { StackParamList } from "../navgation/types";
+import {
+  decrement,
+  increment,
+  selectCount,
+} from "../redux/slices/counterSlice";
+import { useAppDispatch, useAppSelector } from "../util/hooks";
 
-const HomeScreen = ({
-  navigation,
-}: {
+interface HomeScreenProps {
   navigation: NavigationProp<StackParamList>;
-}) => {
-  const count = useAppSelector((state) => state.counter.value);
+}
+
+const HomeScreen = ({ navigation }: HomeScreenProps) => {
+  const count = useAppSelector(selectCount);
   const dispatch = useAppDispatch();
 
   return (
