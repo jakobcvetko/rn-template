@@ -1,0 +1,14 @@
+{
+  "build": {
+    "staging": {
+      "env": {
+        "APP_ENV": "staging"
+      }
+    },
+    "production": {
+      "env": {
+        "APP_ENV": "production"
+      }
+    }
+  }
+}

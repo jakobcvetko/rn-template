@@ -1,6 +1,8 @@
 import { NavigationProp } from "@react-navigation/core";
 import React from "react";
 import { Button, StyleSheet, Text, View } from "react-native";
+import Constants from "expo-constants";
+
 import Github from "../components/Github";
 import { StackParamList } from "../navgation/types";
 import {
@@ -18,9 +20,12 @@ const HomeScreen = ({ navigation }: HomeScreenProps) => {
   const count = useAppSelector(selectCount);
   const dispatch = useAppDispatch();
 
+  const apiUrl = Constants.expoConfig?.extra?.apiUrl;
+
   return (
     <View style={styles.container}>
       <Text>Home Screen</Text>
+      <Text>API URL: {apiUrl}</Text>
       <Button
         title="Go to Details"
         onPress={() => navigation.navigate("Details")}
