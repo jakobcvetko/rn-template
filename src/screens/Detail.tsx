@@ -1,7 +1,7 @@
 import { NavigationProp } from "@react-navigation/core";
 import React from "react";
 import { Button, StyleSheet, Text, View } from "react-native";
-import { StackParamList } from "../navgation/types";
+import { StackParamList } from "../navigation/types";
 
 interface DetailsScreenProps {
   navigation: NavigationProp<StackParamList>;

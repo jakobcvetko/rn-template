@@ -4,7 +4,7 @@ import { Button, StyleSheet, Text, View } from "react-native";
 import Constants from "expo-constants";
 
 import Github from "../components/Github";
-import { StackParamList } from "../navgation/types";
+import { StackParamList } from "../navigation/types";
 import {
   decrement,
   increment,
