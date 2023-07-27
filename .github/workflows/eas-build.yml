@@ -68,9 +68,9 @@ jobs:
            
             - name: EAS Build and Submit
               if:  ${{ inputs.auto-submit == 'true' || inputs.auto-submit == true }} 
-              run: npx eas-cli build --profile ${{ inputs.profile }} --platform ${{ inputs.platform }} --non-interactive --auto-submit
+              run: npx eas-cli build --profile ${{ inputs.profile }} --platform ${{ inputs.platform }} --non-interactive --auto-submit --no-wait
               
             - name: EAS Build
               if:  ${{ inputs.auto-submit == 'false' || inputs.auto-submit == false }} 
-              run: npx eas-cli build --profile ${{ inputs.profile }} --platform ${{ inputs.platform }} --non-interactive
+              run: npx eas-cli build --profile ${{ inputs.profile }} --platform ${{ inputs.platform }} --non-interactive --no-wait
 
