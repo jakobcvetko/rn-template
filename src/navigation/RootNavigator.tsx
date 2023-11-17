@@ -1,9 +1,10 @@
+import React from "react";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import React from "react";
-import DetailsScreen from "../screens/Detail";
-import HomeScreen from "../screens/Home";
+
 import { StackParamList } from "./types";
+import DetailsScreen from "@/screens/Detail";
+import HomeScreen from "@/screens/Home";
 
 const Stack = createNativeStackNavigator<StackParamList>();
 

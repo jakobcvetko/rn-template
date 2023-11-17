@@ -1,15 +1,5 @@
 import { ExpoConfig } from "expo/config";
 
-let EnvConfig = {
-  apiUrl: "https://api.local.com",
-};
-
-if (process.env.APP_ENV === "staging") {
-  EnvConfig.apiUrl = "https://api.staging.com";
-} else if (process.env.APP_ENV === "production") {
-  EnvConfig.apiUrl = "https://api.production.com";
-}
-
 const config: ExpoConfig = {
   name: "react-native-template",
   slug: "react-native-template",
@@ -35,11 +25,25 @@ const config: ExpoConfig = {
     package: "", // TODO: add Android package name
   },
   extra: {
-    ...EnvConfig,
     eas: {
       projectId: "", // TODO: run `eas init` and paste the project ID here
     },
   },
+  experiments: {
+    tsconfigPaths: true,
+  },
+  plugins: ["sentry-expo"],
+  // hooks: {
+  //   postPublish: [
+  //     {
+  //       file: "sentry-expo/upload-sourcemaps",
+  //       config: {
+  //         organization: process.env.SENTRY_ORG,
+  //         project: process.env.SENTRY_PROJECT,
+  //       },
+  //     },
+  //   ],
+  // },
 };
 
 export default config;

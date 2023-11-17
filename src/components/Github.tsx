@@ -1,12 +1,15 @@
 import React from "react";
 import { View, Text } from "react-native";
-import { useQuery } from "react-query";
+import { useQuery } from "@tanstack/react-query";
 
-import { getRepo } from "../api/github";
-import { GithubRepo } from "../api/models";
+import { getRepo } from "@/api/github";
+import { GithubRepo } from "@/api/models";
 
 const Github = () => {
-  const { data, isLoading, error } = useQuery<GithubRepo>("repo", getRepo);
+  const { data, isLoading, error } = useQuery<GithubRepo>({
+    queryKey: ["repo"],
+    queryFn: getRepo,
+  });
 
   if (isLoading)
     return (

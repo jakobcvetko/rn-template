@@ -1,17 +1,12 @@
 import { NavigationProp } from "@react-navigation/core";
 import React from "react";
 import { Button, StyleSheet, Text, View } from "react-native";
-import Constants from "expo-constants";
 import { Image } from "expo-image";
 
-import Github from "../components/Github";
-import { StackParamList } from "../navigation/types";
-import {
-  decrement,
-  increment,
-  selectCount,
-} from "../redux/slices/counterSlice";
-import { useAppDispatch, useAppSelector } from "../util/hooks";
+import Github from "@/components/Github";
+import { useAppDispatch, useAppSelector } from "@/util/hooks";
+import { StackParamList } from "@/navigation/types";
+import { selectCount, decrement, increment } from "@/redux/slices/counterSlice";
 
 interface HomeScreenProps {
   navigation: NavigationProp<StackParamList>;
@@ -21,7 +16,7 @@ const HomeScreen = ({ navigation }: HomeScreenProps) => {
   const count = useAppSelector(selectCount);
   const dispatch = useAppDispatch();
 
-  const apiUrl = Constants.expoConfig?.extra?.apiUrl;
+  const apiUrl = process.env.EXPO_PUBLIC_API_URL;
 
   return (
     <View style={styles.container}>
