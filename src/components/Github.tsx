@@ -1,9 +1,10 @@
 import React from "react";
-import { View, Text } from "react-native";
 import { useQuery } from "@tanstack/react-query";
 
 import { getRepo } from "@/api/github";
 import { GithubRepo } from "@/api/models";
+import Box from "./Box";
+import Text from "./Text";
 
 const Github = () => {
   const { data, isLoading, error } = useQuery<GithubRepo>({
@@ -13,29 +14,29 @@ const Github = () => {
 
   if (isLoading)
     return (
-      <View>
+      <Box>
         <Text>Loading...</Text>
-      </View>
+      </Box>
     );
 
   if (error)
     return (
-      <View>
+      <Box>
         <Text>{`An error has occurred: ${error}`}</Text>
-      </View>
+      </Box>
     );
 
   return (
-    <View>
+    <Box>
       <Text>Github Repo</Text>
       {data && (
-        <View>
+        <Box>
           <Text>{data.name}</Text>
           <Text>{data.description}</Text>
           <Text>{data.stargazers_count}</Text>
-        </View>
+        </Box>
       )}
-    </View>
+    </Box>
   );
 };
 

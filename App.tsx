@@ -5,6 +5,8 @@ import * as Sentry from "sentry-expo";
 
 import { RootNavigator } from "@/navigation/RootNavigator";
 import { store } from "@/redux/stores/store";
+import { ThemeProvider } from "@shopify/restyle";
+import theme from "@/util/theme";
 
 Sentry.init({
   dsn: process.env.EXPO_PUBLIC_SENTRY_DSN,
@@ -16,11 +18,13 @@ const queryClient = new QueryClient();
 
 const App = () => {
   return (
-    <Provider store={store}>
-      <QueryClientProvider client={queryClient}>
-        <RootNavigator />
-      </QueryClientProvider>
-    </Provider>
+    <ThemeProvider theme={theme}>
+      <Provider store={store}>
+        <QueryClientProvider client={queryClient}>
+          <RootNavigator />
+        </QueryClientProvider>
+      </Provider>
+    </ThemeProvider>
   );
 };
 

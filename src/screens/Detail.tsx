@@ -1,8 +1,9 @@
 import React from "react";
-import { Button, StyleSheet, Text, View } from "react-native";
 import { NavigationProp } from "@react-navigation/core";
-
 import { StackParamList } from "@/navigation/types";
+import Box from "@/components/Box";
+import Text from "@/components/Text";
+import Button from "@/components/Button";
 
 interface DetailsScreenProps {
   navigation: NavigationProp<StackParamList>;
@@ -10,15 +11,11 @@ interface DetailsScreenProps {
 
 const DetailsScreen = ({ navigation }: DetailsScreenProps) => {
   return (
-    <View style={styles.container}>
+    <Box flex={1} alignItems="center" justifyContent="center">
       <Text>Details Screen</Text>
-      <Button title="Go to Home" onPress={() => navigation.navigate("Home")} />
-    </View>
+      <Button label="Go to Home" onPress={() => navigation.navigate("Home")} />
+    </Box>
   );
 };
-
-const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: "center", justifyContent: "center" },
-});
 
 export default DetailsScreen;
