@@ -1,6 +1,5 @@
+import { RootState } from "@/types";
 import { createSlice } from "@reduxjs/toolkit";
-
-import { RootState } from "../stores/store";
 
 interface CounterState {
   value: number;

@@ -4,9 +4,9 @@ import { Provider } from "react-redux";
 import * as Sentry from "sentry-expo";
 
 import { RootNavigator } from "@/navigation/RootNavigator";
-import { store } from "@/redux/stores/store";
+import { store } from "@/utils/store";
 import { ThemeProvider } from "@shopify/restyle";
-import theme from "@/util/theme";
+import theme from "@/utils/theme";
 
 Sentry.init({
   dsn: process.env.EXPO_PUBLIC_SENTRY_DSN,

@@ -5,17 +5,16 @@ import Box from "@/components/Box";
 import Text from "@/components/Text";
 import Button from "@/components/Button";
 
-interface DetailsScreenProps {
+interface LoginScreenProps {
   navigation: NavigationProp<StackParamList>;
 }
 
-const DetailsScreen = ({ navigation }: DetailsScreenProps) => {
+const LoginScreen = ({ navigation }: LoginScreenProps) => {
   return (
     <Box flex={1} alignItems="center" justifyContent="center">
-      <Text>Details Screen</Text>
       <Button label="Go to Home" onPress={() => navigation.navigate("Home")} />
     </Box>
   );
 };
 
-export default DetailsScreen;
+export default LoginScreen;

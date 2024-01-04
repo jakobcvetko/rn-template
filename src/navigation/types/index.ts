@@ -1,4 +1,5 @@
 export type StackParamList = {
-    Home: undefined;
-    Details: undefined;
-  };
+  Login: undefined;
+  Home: undefined;
+  Repository: undefined;
+};

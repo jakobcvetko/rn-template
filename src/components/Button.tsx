@@ -9,7 +9,7 @@ import {
 import { BoxProps, VariantProps, createBox, useTheme } from "@shopify/restyle";
 
 import Text from "./Text";
-import { Theme } from "@/util/theme";
+import { Theme } from "@/utils/theme";
 
 interface ButtonProps {
   label: string;

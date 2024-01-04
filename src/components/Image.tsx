@@ -1,4 +1,4 @@
-import { Theme } from "@/util/theme";
+import { Theme } from "@/utils/theme";
 import {
   BoxProps,
   color,

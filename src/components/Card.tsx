@@ -5,7 +5,7 @@ import {
   createBox,
 } from "@shopify/restyle";
 
-import { Theme } from "@/util/theme";
+import { Theme } from "@/utils/theme";
 import Box from "./Box";
 
 type ImageProps = VariantProps<Theme, "cardVariants"> &
