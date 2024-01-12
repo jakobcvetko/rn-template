@@ -8,7 +8,7 @@ import {
 } from "react-native";
 import { BoxProps, VariantProps, createBox, useTheme } from "@shopify/restyle";
 
-import Text from "./Text";
+import Text from "../Text";
 import { Theme } from "@/utils/theme";
 
 interface ButtonProps {
@@ -70,6 +70,9 @@ const Button = ({
 }: ButtonProps) => {
   const theme = useTheme<Theme>();
 
+  if (!theme || theme.buttonVariants[variant] === undefined) {
+    return null; // TODO: fix default variant type selection
+  }
   const { backgroundColor, color, colorDisabled } = theme.buttonVariants[
     variant
   ] as any; // TODO: fix type

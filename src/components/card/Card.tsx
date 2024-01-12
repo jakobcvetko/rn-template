@@ -6,7 +6,7 @@ import {
 } from "@shopify/restyle";
 
 import { Theme } from "@/utils/theme";
-import Box from "./Box";
+import Box from "../Box";
 
 type ImageProps = VariantProps<Theme, "cardVariants"> &
   React.ComponentProps<typeof Box>;

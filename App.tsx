@@ -1,4 +1,3 @@
-import React from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Provider } from "react-redux";
 import * as Sentry from "sentry-expo";
@@ -28,4 +27,11 @@ const App = () => {
   );
 };
 
-export default App;
+let AppEntryPoint = App;
+
+const isStorybookEnabled = process.env.EXPO_PUBLIC_STORYBOOK_ENABLED === "true";
+if (isStorybookEnabled) {
+  AppEntryPoint = require("./.storybook").default;
+}
+
+export default AppEntryPoint;

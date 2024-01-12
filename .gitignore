@@ -76,3 +76,6 @@ dist/
 
 .vscode
 .env
+
+# Storybook
+.storybook/storybook.requires.js

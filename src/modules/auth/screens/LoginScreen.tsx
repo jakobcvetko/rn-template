@@ -2,8 +2,7 @@ import React from "react";
 import { NavigationProp } from "@react-navigation/core";
 import { StackParamList } from "@/navigation/types";
 import Box from "@/components/Box";
-import Text from "@/components/Text";
-import Button from "@/components/Button";
+import Button from "@/components/button/Button";
 
 interface LoginScreenProps {
   navigation: NavigationProp<StackParamList>;

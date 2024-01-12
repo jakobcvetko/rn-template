@@ -1,5 +1,5 @@
 import Box from "@/components/Box";
-import Card from "@/components/Card";
+import Card from "@/components/card/Card";
 import Text from "@/components/Text";
 import React from "react";
 import { GithubRepo } from "../types/github";
