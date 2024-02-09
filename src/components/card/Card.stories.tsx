@@ -1,21 +1,28 @@
-import React from "react";
-import { ComponentStory, ComponentMeta } from "@storybook/react-native";
+import type { StoryObj } from "@storybook/react";
 import Card from "../card/Card";
 import { withPadding } from "@/utils/storybook";
+import Box from "../Box";
 
-const componentMeta: ComponentMeta<typeof Card> = {
+const meta = {
   title: "Card",
   component: Card,
-  args: {},
   decorators: [withPadding()],
 };
 
-export default componentMeta;
+export default meta;
 
-export const Regular: ComponentStory<typeof Card> = (args) => (
-  <Card {...args} variant="regular" />
-);
+type Story = StoryObj<typeof meta>;
 
-export const Elevated: ComponentStory<typeof Card> = (args) => (
-  <Card {...args} variant="elevated" />
-);
+export const Regular: Story = {
+  args: {
+    variant: "regular",
+    children: <Box style={{ height: 100 }} />,
+  },
+};
+
+export const Elevated: Story = {
+  args: {
+    variant: "elevated",
+    children: <Box style={{ height: 100 }} />,
+  },
+};

@@ -1,23 +1,27 @@
-import React from "react";
-import { ComponentStory, ComponentMeta } from "@storybook/react-native";
-import Button from "./Button";
+import type { StoryObj } from "@storybook/react";
 import { withPadding } from "@/utils/storybook";
+import Button from "./Button";
 
-const componentMeta: ComponentMeta<typeof Button> = {
+const meta = {
   title: "Button",
-  component: Button,
-  args: {
-    label: "Hello world",
-  },
   decorators: [withPadding()],
+  component: Button,
 };
 
-export default componentMeta;
+export default meta;
 
-export const Primary: ComponentStory<typeof Button> = (args) => (
-  <Button {...args} variant="primary" />
-);
+type Story = StoryObj<typeof meta>;
 
-export const Secondary: ComponentStory<typeof Button> = (args) => (
-  <Button {...args} variant="secondary" />
-);
+export const Primary: Story = {
+  args: {
+    label: "Hello World",
+    variant: "primary",
+  },
+};
+
+export const Secondary: Story = {
+  args: {
+    label: "Hello World",
+    variant: "secondary",
+  },
+};

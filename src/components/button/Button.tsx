@@ -6,7 +6,7 @@ import {
   StyleProp,
   ViewStyle,
 } from "react-native";
-import { BoxProps, VariantProps, createBox, useTheme } from "@shopify/restyle";
+import { BoxProps, createBox, useTheme } from "@shopify/restyle";
 
 import Text from "../Text";
 import { Theme } from "@/utils/theme";
