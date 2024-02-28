@@ -40,9 +40,9 @@
 
 # Sentry
 
-To enable Sentry, you can uncomment the `postPublish` hook in the `app.config.ts` file.
+To enable Sentry, you can uncomment the organization and project definition in the `@sentry/react-native/expo` Expo plugin in the `app.config.ts` file.
 
-You'll need to create a Sentry project and add `SENTRY_PROJECT`, `SENTRY_ORG`, `EXPO_PUBLIC_SENTRY_DSN` environment variable in the eas.json file as well as add `SENTRY_AUTH_TOKEN` secret to the EAS dashboard. More info [here](https://docs.expo.dev/guides/using-sentry/).
+You'll need to create a Sentry project and add `SENTRY_PROJECT`, `SENTRY_ORG` environment variable in the eas.json file as well as add `SENTRY_AUTH_TOKEN` secret to the EAS dashboard. More info [here](https://docs.expo.dev/guides/using-sentry/).
 
 # Support
 

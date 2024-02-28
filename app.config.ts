@@ -15,35 +15,33 @@ const config: ExpoConfig = {
   assetBundlePatterns: ["**/*"],
   ios: {
     supportsTablet: true,
-    bundleIdentifier: "", // TODO: add iOS bundle identifier
+    bundleIdentifier: "", // add iOS bundle identifier
   },
   android: {
     adaptiveIcon: {
       foregroundImage: "./assets/adaptive-icon.png",
       backgroundColor: "#FFFFFF",
     },
-    package: "", // TODO: add Android package name
+    package: "", // add Android package name
   },
   extra: {
     eas: {
-      projectId: "", // TODO: run `eas init` and paste the project ID here
+      projectId: "", // run `eas init` and paste the project ID here
     },
   },
   experiments: {
     tsconfigPaths: true,
   },
-  plugins: ["sentry-expo"],
-  // hooks: {
-  //   postPublish: [
-  //     {
-  //       file: "sentry-expo/upload-sourcemaps",
-  //       config: {
-  //         organization: process.env.SENTRY_ORG,
-  //         project: process.env.SENTRY_PROJECT,
-  //       },
-  //     },
-  //   ],
-  // },
+  plugins: [
+    [
+      "@sentry/react-native/expo",
+      // If you are using EAS Build, you can set the environment variable by creating a secret named SENTRY_AUTH_TOKEN.
+      // {
+      //   organization: process.env.SENTRY_ORG,
+      //   project: process.env.SENTRY_PROJECT,
+      // },
+    ],
+  ],
 };
 
 export default config;

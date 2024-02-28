@@ -1,17 +1,16 @@
 const path = require("path");
+const { mergeConfig } = require("metro-config");
 const { getDefaultConfig } = require("expo/metro-config");
-
 const { generate } = require("@storybook/react-native/scripts/generate");
+const { getSentryExpoConfig } = require("@sentry/react-native/metro");
 
 generate({
   configPath: path.resolve(__dirname, "./.storybook"),
 });
+const storybookConfig = getDefaultConfig(__dirname);
+storybookConfig.transformer.unstable_allowRequireContext = true;
+storybookConfig.resolver.sourceExts.push("mjs");
 
-/** @type {import('expo/metro-config').MetroConfig} */
-const config = getDefaultConfig(__dirname);
+const sentryConfig = getSentryExpoConfig(__dirname);
 
-config.transformer.unstable_allowRequireContext = true;
-
-config.resolver.sourceExts.push("mjs");
-
-module.exports = config;
+module.exports = mergeConfig(storybookConfig, sentryConfig);
