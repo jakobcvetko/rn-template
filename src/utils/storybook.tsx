@@ -3,9 +3,8 @@ import { View } from "react-native";
 
 export const withPadding =
   (padding = 45) =>
-  (Story: ElementType) =>
-    (
-      <View style={{ padding }}>
-        <Story />
-      </View>
-    );
+  (Story: ElementType) => (
+    <View style={{ padding }}>
+      <Story />
+    </View>
+  );

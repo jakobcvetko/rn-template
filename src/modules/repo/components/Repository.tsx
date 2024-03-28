@@ -1,12 +1,13 @@
-import Box from "@/components/Box";
-import Card from "@/components/card/Card";
-import Text from "@/components/Text";
 import React from "react";
+
 import { GithubRepo } from "../types/github";
+
+import Box from "@/components/Box";
+import Text from "@/components/text/Text";
 
 const Repository = ({ data }: { data?: GithubRepo }) => {
   return (
-    <Card variant="elevated" gap={"sm"}>
+    <Box gap="2">
       <Text>Github Repo</Text>
       {data && (
         <Box>
@@ -15,7 +16,7 @@ const Repository = ({ data }: { data?: GithubRepo }) => {
           <Text>{data.stargazers_count}</Text>
         </Box>
       )}
-    </Card>
+    </Box>
   );
 };
 

@@ -1,0 +1,99 @@
+import { useTheme } from "@shopify/restyle";
+import React, { ReactElement, ReactNode, cloneElement, useCallback, useState } from "react";
+import { PressableProps } from "react-native";
+
+import Box from "../Box";
+import Pressable from "../Pressable";
+
+import { FABVariant } from "@/types";
+import { Theme, ThemeColor } from "@/utils/theme/restyleTheme";
+
+const BORDER_WIDTH = 1;
+
+export interface FABProps extends PressableProps {
+  onPress: () => void;
+  icon: ReactNode;
+  variant: FABVariant;
+  disabled?: boolean;
+}
+
+const FAB = ({ variant = "primary", icon, disabled, ...rest }: FABProps) => {
+  const theme = useTheme<Theme>();
+  const [pressed, setPressed] = useState(false);
+
+  const getBackgroundColor = useCallback(
+    (pressed: boolean): ThemeColor => {
+      if (!theme?.iconButtonVariants[variant]) {
+        return "transparent";
+      }
+      const { backgroundColor, backgroundColorPressed, backgroundColorDisabled } =
+        theme.iconButtonVariants[variant];
+
+      if (disabled) return backgroundColorDisabled as ThemeColor;
+      if (pressed) return backgroundColorPressed as ThemeColor;
+      return backgroundColor as ThemeColor;
+    },
+    [theme, variant, disabled],
+  );
+  const getBorderColor = useCallback(
+    (pressed: boolean): ThemeColor => {
+      if (!theme?.iconButtonVariants[variant]) {
+        return "transparent";
+      }
+      const { borderColor, borderColorPressed, borderColorDisabled } =
+        theme.iconButtonVariants[variant];
+
+      if (disabled) return borderColorDisabled as ThemeColor;
+      if (pressed) return borderColorPressed as ThemeColor;
+      return borderColor as ThemeColor;
+    },
+    [theme, disabled, variant],
+  );
+
+  const getLabelColor = useCallback(
+    (pressed: boolean): ThemeColor => {
+      if (!theme?.iconButtonVariants[variant]) {
+        return "transparent";
+      }
+      const { color, colorPressed, colorDisabled } = theme.iconButtonVariants[variant];
+
+      if (disabled) return colorDisabled as ThemeColor;
+      if (pressed) return colorPressed as ThemeColor;
+      return color as ThemeColor;
+    },
+    [theme, disabled, variant],
+  );
+
+  const borderColor = getBorderColor(pressed);
+  const backgroundColor = getBackgroundColor(pressed);
+  const color = getLabelColor(pressed);
+  const parsableColor = theme.colors[color];
+
+  return (
+    <Pressable
+      position="absolute"
+      margin="6"
+      bottom={0}
+      right={0}
+      backgroundColor={backgroundColor}
+      borderColor={borderColor}
+      borderWidth={BORDER_WIDTH}
+      disabled={disabled}
+      borderRadius="full"
+      onPressIn={() => setPressed(true)}
+      onPressOut={() => setPressed(false)}
+      padding="height-height-l"
+      flexDirection="row"
+      style={{ ...theme.shadows["shadow-2"] }}
+      {...rest}
+    >
+      <Box width={24} height={24}>
+        {cloneElement(icon as ReactElement, {
+          style: [{ color: parsableColor }],
+        })}
+      </Box>
+    </Pressable>
+  );
+};
+
+export default FAB;

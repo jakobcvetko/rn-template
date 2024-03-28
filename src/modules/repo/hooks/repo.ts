@@ -1,5 +1,7 @@
-import { GithubRepo } from "../types/github";
 import { useQuery } from "@tanstack/react-query";
+
+import { GithubRepo } from "../types/github";
+
 import axiosInstance from "@/utils/axios";
 import { queryKeys } from "@/utils/queryKeys";
 

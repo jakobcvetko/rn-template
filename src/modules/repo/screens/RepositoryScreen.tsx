@@ -1,9 +1,10 @@
 import React from "react";
 
-import { useGetRepo } from "@/modules/repo/hooks/repo";
 import Box from "../../../components/Box";
-import Text from "../../../components/Text";
+import Text from "../../../components/text/Text";
 import Repository from "../components/Repository";
+
+import { useGetRepo } from "@/modules/repo/hooks/repo";
 
 const RepositoryScreen = () => {
   const { data, isLoading, error } = useGetRepo("poviolabs/PovioKit");
@@ -23,7 +24,7 @@ const RepositoryScreen = () => {
     );
 
   return (
-    <Box m="lg">
+    <Box m="2">
       <Repository data={data} />
     </Box>
   );

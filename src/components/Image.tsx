@@ -1,4 +1,3 @@
-import { Theme } from "@/utils/theme";
 import {
   BoxProps,
   color,
@@ -15,6 +14,8 @@ import {
 import { Image as ExpoImage, ImageProps as ExpoImageProps } from "expo-image";
 import Animated from "react-native-reanimated";
 
+import { Theme } from "@/utils/theme/restyleTheme";
+
 type ImageProps = BoxProps<Theme> &
   SpacingProps<Theme> &
   VisibleProps<Theme> &
@@ -24,7 +25,7 @@ type ImageProps = BoxProps<Theme> &
 
 const Image = createRestyleComponent<ImageProps, Theme>(
   [spacing, visible, color, layout],
-  createBox<Theme>(ExpoImage)
+  createBox<Theme>(ExpoImage),
 );
 
 export const AnimatedImage = Animated.createAnimatedComponent(Image);

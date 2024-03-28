@@ -1,49 +1,37 @@
-# React Native Template
+# Povio React Native template
 
-- This template allow you to get quickly started with React Native. See [guidelines](https://wiki.povio.com/delivery/engineering/javascript/react-native) for instructions.
+This is a template for a React Native project, which includes tooling and configuration to launch mobile projects faster 🚀.
 
-# Getting started
+## Features
 
-1. Copy the environment variables from `.env.example` to `.env` file and add your own values
-2. Set the `ios.bundleIdentifier`, `android.package` and `eas.projectId`
-   in the app.config.ts file. If you don't have an EAS project yet, you can create one with `eas init`.
+- Code formatter, linter
+- A library for fetching data, validating it, and handling errors
+- Colocated folder structure that abstracts away the framework and underlying libraries
+- Navigation
+- State management
+- Sample code to get you started
+- Font optimization
+- Image optimization
+- Design system
 
-# Project structure template
+For more information, consult the documentation at [docs/readme.md](docs/readme.md).
 
-```
-├── components/
-├── constants/
-├── hooks/
-├── modules/
-│   ├── [moduleName]/
-│   │   ├── components/
-│   │   ├── api/
-│   │   ├── hooks/
-│   │   ├── screens/
-│   │   ├── slices/
-│   │   ├── types/
-│   │   └── utils/
-├── navigation/
-│   ├── stacks/
-│   ├── types/
-├── types/
-├── utils/
-```
+## Getting started
 
-- `components` - re-usable common components
-- `constants` - global constants (url links, etc)
-- `hooks` - general helper hooks
-- `modules` - specific functionalities grouped in one place. All necessary functions and other functionalities that belong to a specific module are grouped inside module folder.
-- `navigation` - navigation setup
-- `types` - custom Typescript types
-- `utils` - general helper functions, theme, api, Redux
+Create a new project using this template, then follow the guide in [docs/readme.md](docs/readme.md) to set up your project.
 
-# Sentry
+## Contributing
 
-To enable Sentry, you can uncomment the organization and project definition in the `@sentry/react-native/expo` Expo plugin in the `app.config.ts` file.
+If you have any suggestions or improvements, please open an issue [here](https://github.com/poviolabs/react-native-template/issues/new/choose) or a pull request. Your feedback is very welcome!
 
-You'll need to create a Sentry project and add `SENTRY_PROJECT`, `SENTRY_ORG` environment variable in the eas.json file as well as add `SENTRY_AUTH_TOKEN` secret to the EAS dashboard. More info [here](https://docs.expo.dev/guides/using-sentry/).
+## Feedback
 
-# Support
+The template is still in beta. We would love to hear your feedback on whether or not the template is simple enough to work with. We would love to hear if you have any troubles with it, or any suggestions for improvements. Reach out to Janez Čadež on Slack for suggestions.
 
-If you have any questions or suggestions for this repo, feel free to create an issue [here](https://github.com/poviolabs/react-native-template/issues/new/choose).
+## Adding new features
+
+The goal of this template is to contain all of the patterns that we use at Povio on the frontend, so that we don't have to keep reinventing the wheel. If you've implemented something on your project that you feel like would be a good thing to put in the template, please contact Janez Čadež on Slack. Your contributions are very welcome.
+
+## Responsible maintainers
+
+- [Janez Čadež](mailto:janez.cadez@povio.com)

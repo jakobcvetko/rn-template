@@ -1,13 +1,14 @@
-import { ThemeProvider } from "@shopify/restyle";
-import theme from "../src/utils/theme";
+import AppProviders from "../src/utils/providers/AppProviders";
 import type { Preview } from "@storybook/react";
 import React from "react";
+import Toastable from "react-native-toastable";
 
 export const decorators = [
   (Story) => (
-    <ThemeProvider theme={theme}>
+    <AppProviders>
       <Story />
-    </ThemeProvider>
+      <Toastable />
+    </AppProviders>
   ),
 ];
 

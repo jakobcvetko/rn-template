@@ -1,5 +1,6 @@
-import { gitHubApiUrl } from "@/constants/github";
 import axios from "axios";
+
+import { gitHubApiUrl } from "@/constants/github";
 
 const axiosInstance = axios.create({
   baseURL: gitHubApiUrl,
@@ -12,7 +13,7 @@ axiosInstance.interceptors.request.use(
   },
   (error) => {
     return Promise.reject(error);
-  }
+  },
 );
 
 axiosInstance.interceptors.response.use(
@@ -21,7 +22,7 @@ axiosInstance.interceptors.response.use(
   },
   (error) => {
     return Promise.reject(error);
-  }
+  },
 );
 
 export default axiosInstance;

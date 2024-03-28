@@ -1,0 +1,133 @@
+import { useTheme } from "@shopify/restyle";
+import React, { ReactElement, ReactNode, cloneElement, useCallback } from "react";
+import { ActivityIndicator } from "react-native";
+
+import Box from "../Box";
+import Pressable from "../Pressable";
+import Text from "../text/Text";
+
+import { LoaderPosition, ButtonWidth } from "@/types";
+import { Theme, ThemeColor } from "@/utils/theme/restyleTheme";
+
+const BORDER_WIDTH = 1;
+
+export interface ToggleButtonProps {
+  label: string;
+  checked?: boolean;
+  onChange: () => void;
+  width?: ButtonWidth;
+  loading?: boolean;
+  loaderPosition?: LoaderPosition;
+  disabled?: boolean;
+  leftElement?: ReactNode;
+  rightElement?: ReactNode;
+}
+
+const ToggleButton = ({
+  width = "m",
+  checked,
+  onChange,
+  leftElement,
+  rightElement,
+  label,
+  disabled,
+  loading,
+  loaderPosition = "right",
+  ...rest
+}: ToggleButtonProps) => {
+  const theme = useTheme<Theme>();
+
+  const buttonWidth = theme.buttonWidths[width];
+  const buttonSize = theme.buttonSizes["small"];
+
+  const getBackgroundColor = useCallback((): ThemeColor => {
+    const { backgroundColor, backgroundColorDisabled } = theme.buttonVariants["outlined"];
+    if (checked && !disabled) return "interactive-outlined-toggled";
+    if (checked && disabled) return "interactive-outlined-disabled";
+    if (!checked && disabled) return backgroundColorDisabled as ThemeColor;
+    return backgroundColor as ThemeColor;
+  }, [theme, disabled, checked]);
+
+  const getBorderColor = useCallback((): ThemeColor => {
+    if (!theme?.buttonVariants["outlined"]) {
+      return "transparent";
+    }
+    const { borderColor, borderColorDisabled } = theme.buttonVariants["outlined"];
+
+    if (disabled) return borderColorDisabled as ThemeColor;
+    return borderColor as ThemeColor;
+  }, [theme, disabled]);
+
+  const getLabelColor = useCallback((): ThemeColor => {
+    if (checked) {
+      return "interactive-outlined-on-toggled";
+    }
+    const { color, colorDisabled } = theme.buttonVariants["outlined"];
+
+    if (disabled) return colorDisabled as ThemeColor;
+    return color as ThemeColor;
+  }, [theme, disabled, checked]);
+
+  const backgroundColor = getBackgroundColor();
+  const borderColor = getBorderColor();
+  const labelColor = getLabelColor();
+
+  const labelParsableColor = theme.colors[labelColor];
+  const modifiedLoaderPosition = leftElement || loaderPosition === "left" ? "left" : "right";
+
+  // We always apply the border and thus need to subtract the border width from the padding
+  const calculatedButtonSize =
+    // @ts-ignore
+    parseInt(theme.spacing[buttonSize], 10) - BORDER_WIDTH;
+
+  return (
+    <Pressable
+      backgroundColor={backgroundColor}
+      borderColor={borderColor}
+      borderWidth={BORDER_WIDTH}
+      disabled={disabled}
+      borderRadius="rounding-button-rounding"
+      onPress={onChange}
+      width={buttonWidth as any}
+      padding={buttonSize as any}
+      flexDirection="row"
+      alignItems="center"
+      justifyContent="center"
+      gap="2"
+      style={{
+        padding: calculatedButtonSize,
+      }}
+      {...rest}
+    >
+      {loading && modifiedLoaderPosition === "left" && (
+        <Box width={24} height={24} alignItems="center" justifyContent="center">
+          <ActivityIndicator color={labelParsableColor} size="small" />
+        </Box>
+      )}
+      {leftElement && !loading && (
+        <Box width={24} height={24}>
+          {cloneElement(leftElement as ReactElement, {
+            style: [{ color: labelParsableColor }],
+          })}
+        </Box>
+      )}
+      <Text variant="label-2-prominent-1" color={labelColor}>
+        {label}
+      </Text>
+      {rightElement && !loading && (
+        <Box width={24} height={24}>
+          {cloneElement(rightElement as ReactElement, {
+            style: [{ color: labelParsableColor }],
+          })}
+        </Box>
+      )}
+      {loading && modifiedLoaderPosition === "right" && (
+        <Box width={24} height={24} alignItems="center" justifyContent="center">
+          <ActivityIndicator color={labelParsableColor} size="small" />
+        </Box>
+      )}
+    </Pressable>
+  );
+};
+
+export default ToggleButton;

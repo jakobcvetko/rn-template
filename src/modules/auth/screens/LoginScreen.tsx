@@ -1,17 +1,22 @@
-import React from "react";
 import { NavigationProp } from "@react-navigation/core";
-import { StackParamList } from "@/navigation/types";
+import React from "react";
+
 import Box from "@/components/Box";
-import Button from "@/components/button/Button";
+import Button from "@/components/buttons/Button";
+import { StackParamList } from "@/navigation/types";
 
 interface LoginScreenProps {
   navigation: NavigationProp<StackParamList>;
 }
 
 const LoginScreen = ({ navigation }: LoginScreenProps) => {
+  const handleLogin = () => {
+    navigation.navigate("Home");
+  };
+
   return (
-    <Box flex={1} alignItems="center" justifyContent="center">
-      <Button label="Go to Home" onPress={() => navigation.navigate("Home")} />
+    <Box p="4">
+      <Button label="Log In" onPress={handleLogin} />
     </Box>
   );
 };
