@@ -3,11 +3,11 @@ name: Build and Submit production
 on:
   push:
     tags:
-      - '*'
+      - "*"
 
 jobs:
   eas-build:
-    name: 'Build and Submit'
+    name: "Build and Submit"
     uses: ./.github/workflows/eas-build.yml
     with:
       profile: production

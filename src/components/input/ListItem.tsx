@@ -37,8 +37,7 @@ const ListItem = ({
       if (!theme?.listItems[variant]) {
         return "transparent";
       }
-      const { backgroundColor, backgroundColorSelected, backgroundColorPressed } =
-        theme.listItems[variant];
+      const { backgroundColor, backgroundColorSelected, backgroundColorPressed } = theme.listItems[variant];
 
       if (variant === "action") return "elevation-background";
       if (selected) return backgroundColorSelected as ThemeColor;

@@ -10,12 +10,7 @@ import Tooltip from "../messages/Tooltip";
 import Text from "../text/Text";
 
 import { InputVariant } from "@/types";
-import {
-  getInputBackgroundColor,
-  getInputBorderColor,
-  getInputInputColor,
-  getInputLabelColor,
-} from "@/utils/inputs";
+import { getInputBackgroundColor, getInputBorderColor, getInputInputColor, getInputLabelColor } from "@/utils/inputs";
 import { Theme, ThemeColor } from "@/utils/theme/restyleTheme";
 
 export interface InputProps extends BoxProps<Theme> {
@@ -66,8 +61,7 @@ const Input = ({
   };
 
   const getBackgroundColor = useCallback(
-    (active: boolean): ThemeColor =>
-      getInputBackgroundColor(theme, variant, disabled, active, error),
+    (active: boolean): ThemeColor => getInputBackgroundColor(theme, variant, disabled, active, error),
     [theme, variant, disabled, error],
   );
 
@@ -177,10 +171,7 @@ const Input = ({
         </Box>
         {!!limit && (
           <Box flexShrink={0}>
-            <Text
-              variant="label-3-default"
-              color={error ? "informational-error" : "text-default-tertiary"}
-            >
+            <Text variant="label-3-default" color={error ? "informational-error" : "text-default-tertiary"}>
               {value.length}/{limit}
             </Text>
           </Box>

@@ -25,8 +25,7 @@ const TextButton = ({ variant = "primary", icon, label, disabled, ...rest }: Tex
       if (!theme?.textButtonVariants[variant]) {
         return "transparent";
       }
-      const { backgroundColor, backgroundColorPressed, backgroundColorDisabled } =
-        theme.textButtonVariants[variant];
+      const { backgroundColor, backgroundColorPressed, backgroundColorDisabled } = theme.textButtonVariants[variant];
 
       if (disabled) return backgroundColorDisabled as ThemeColor;
       if (pressed) return backgroundColorPressed as ThemeColor;

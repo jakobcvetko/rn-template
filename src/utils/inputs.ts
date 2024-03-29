@@ -31,8 +31,7 @@ export const getInputBorderColor = (
   if (!theme?.inputVariants[variant]) {
     return "transparent";
   }
-  const { borderColor, borderColorActive, borderColorError, borderColorDisabled } =
-    theme.inputVariants[variant];
+  const { borderColor, borderColorActive, borderColorError, borderColorDisabled } = theme.inputVariants[variant];
 
   if (disabled) return borderColorDisabled as ThemeColor;
   if (error) return borderColorError as ThemeColor;
@@ -50,8 +49,7 @@ export const getInputLabelColor = (
   if (!theme?.inputVariants[variant]) {
     return "transparent";
   }
-  const { labelColor, labelColorActive, labelColorError, labelColorDisabled } =
-    theme.inputVariants[variant];
+  const { labelColor, labelColorActive, labelColorError, labelColorDisabled } = theme.inputVariants[variant];
 
   if (disabled) return labelColorDisabled as ThemeColor;
   if (error) return labelColorError as ThemeColor;

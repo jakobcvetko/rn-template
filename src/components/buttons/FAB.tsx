@@ -26,8 +26,7 @@ const FAB = ({ variant = "primary", icon, disabled, ...rest }: FABProps) => {
       if (!theme?.iconButtonVariants[variant]) {
         return "transparent";
       }
-      const { backgroundColor, backgroundColorPressed, backgroundColorDisabled } =
-        theme.iconButtonVariants[variant];
+      const { backgroundColor, backgroundColorPressed, backgroundColorDisabled } = theme.iconButtonVariants[variant];
 
       if (disabled) return backgroundColorDisabled as ThemeColor;
       if (pressed) return backgroundColorPressed as ThemeColor;
@@ -40,8 +39,7 @@ const FAB = ({ variant = "primary", icon, disabled, ...rest }: FABProps) => {
       if (!theme?.iconButtonVariants[variant]) {
         return "transparent";
       }
-      const { borderColor, borderColorPressed, borderColorDisabled } =
-        theme.iconButtonVariants[variant];
+      const { borderColor, borderColorPressed, borderColorDisabled } = theme.iconButtonVariants[variant];
 
       if (disabled) return borderColorDisabled as ThemeColor;
       if (pressed) return borderColorPressed as ThemeColor;

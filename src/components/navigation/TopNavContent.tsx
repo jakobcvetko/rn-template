@@ -45,15 +45,8 @@ export const CenterNavContent = ({
       <Text variant="title-3-prominent-1" color="text-default-primary">
         {routeName}
       </Text>
-      <Box
-        flexDirection="row"
-        alignItems="center"
-        justifyContent="flex-end"
-        width={windowWidth / 3}
-      >
-        {actions?.map((action) => (
-          <IconButton variant="transparent" onPress={action.onPress} icon={action.icon} />
-        ))}
+      <Box flexDirection="row" alignItems="center" justifyContent="flex-end" width={windowWidth / 3}>
+        {actions?.map((action) => <IconButton variant="transparent" onPress={action.onPress} icon={action.icon} />)}
       </Box>
     </Box>
   );
@@ -81,20 +74,14 @@ export const SideNavContent = ({
     >
       <Box flexDirection="row" alignItems="center" gap="3">
         <Box flexDirection="row" alignItems="center" p="1">
-          <IconButton
-            variant="transparent"
-            onPress={() => navigation.goBack()}
-            icon={<ArrowLeftIcon />}
-          />
+          <IconButton variant="transparent" onPress={() => navigation.goBack()} icon={<ArrowLeftIcon />} />
         </Box>
         <Text variant="title-3-prominent-1" color="text-default-primary">
           {routeName}
         </Text>
       </Box>
       <Box flexDirection="row" alignItems="center">
-        {actions?.map((action) => (
-          <IconButton variant="transparent" onPress={action.onPress} icon={action.icon} />
-        ))}
+        {actions?.map((action) => <IconButton variant="transparent" onPress={action.onPress} icon={action.icon} />)}
       </Box>
     </Box>
   );

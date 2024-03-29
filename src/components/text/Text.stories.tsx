@@ -40,43 +40,27 @@ export const Text = {
           <TextComponent variant="body-1-default">body-1-default</TextComponent>
           <TextComponent variant="body-1-default-italic">body-1-default-italic</TextComponent>
           <TextComponent variant="body-1-prominent-1">body-1-prominent-1</TextComponent>
-          <TextComponent variant="body-1-prominent-1-italic">
-            body-1-prominent-1-italic
-          </TextComponent>
+          <TextComponent variant="body-1-prominent-1-italic">body-1-prominent-1-italic</TextComponent>
           <TextComponent variant="body-1-prominent-2">body-1-prominent-2</TextComponent>
-          <TextComponent variant="body-1-prominent-2-italic">
-            body-1-prominent-2-italic
-          </TextComponent>
+          <TextComponent variant="body-1-prominent-2-italic">body-1-prominent-2-italic</TextComponent>
           <TextComponent variant="body-2-default">body-2-default</TextComponent>
           <TextComponent variant="body-2-default-italic">body-2-default-italic</TextComponent>
           <TextComponent variant="body-2-prominent-1">body-2-prominent-1</TextComponent>
-          <TextComponent variant="body-2-prominent-1-italic">
-            body-2-prominent-1-italic
-          </TextComponent>
+          <TextComponent variant="body-2-prominent-1-italic">body-2-prominent-1-italic</TextComponent>
           <TextComponent variant="body-2-prominent-2">body-2-prominent-2</TextComponent>
-          <TextComponent variant="body-2-prominent-2-italic">
-            body-2-prominent-2-italic
-          </TextComponent>
+          <TextComponent variant="body-2-prominent-2-italic">body-2-prominent-2-italic</TextComponent>
           <TextComponent variant="body-3-default">body-3-default</TextComponent>
           <TextComponent variant="body-3-default-italic">body-3-default-italic</TextComponent>
           <TextComponent variant="body-3-prominent-1">body-3-prominent-1</TextComponent>
-          <TextComponent variant="body-3-prominent-1-italic">
-            body-3-prominent-1-italic
-          </TextComponent>
+          <TextComponent variant="body-3-prominent-1-italic">body-3-prominent-1-italic</TextComponent>
           <TextComponent variant="body-3-prominent-2">body-3-prominent-2</TextComponent>
-          <TextComponent variant="body-3-prominent-2-italic">
-            body-3-prominent-2-italic
-          </TextComponent>
+          <TextComponent variant="body-3-prominent-2-italic">body-3-prominent-2-italic</TextComponent>
           <TextComponent variant="body-4-default">body-4-default</TextComponent>
           <TextComponent variant="body-4-default-italic">body-4-default-italic</TextComponent>
           <TextComponent variant="body-4-prominent-1">body-4-prominent-1</TextComponent>
-          <TextComponent variant="body-4-prominent-1-italic">
-            body-4-prominent-1-italic
-          </TextComponent>
+          <TextComponent variant="body-4-prominent-1-italic">body-4-prominent-1-italic</TextComponent>
           <TextComponent variant="body-4-prominent-2">body-4-prominent-2</TextComponent>
-          <TextComponent variant="body-4-prominent-2-italic">
-            body-4-prominent-2-italic
-          </TextComponent>
+          <TextComponent variant="body-4-prominent-2-italic">body-4-prominent-2-italic</TextComponent>
         </Box>
         <Box gap="1" mt="8">
           <TextComponent variant="label-1-default">label-1-default</TextComponent>

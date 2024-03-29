@@ -22,19 +22,10 @@ const HomeScreen = ({ navigation }: HomeScreenProps) => {
       <Box flex={1} alignItems="center" justifyContent="center" gap="2" mt="2">
         <Box gap="2">
           <Text variant="body-4-prominent-2-italic">ENV API URL: {apiUrl}</Text>
-          <Image
-            width={200}
-            height={200}
-            source="https://picsum.photos/seed/200/3000/2000"
-            contentFit="contain"
-          />
+          <Image width={200} height={200} source="https://picsum.photos/seed/200/3000/2000" contentFit="contain" />
         </Box>
         <Counter />
-        <Button
-          label="Go to Repository"
-          onPress={() => navigation.navigate("Repository")}
-          variant="secondary"
-        />
+        <Button label="Go to Repository" onPress={() => navigation.navigate("Repository")} variant="secondary" />
       </Box>
     </ScrollView>
   );

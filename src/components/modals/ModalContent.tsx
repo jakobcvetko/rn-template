@@ -27,18 +27,8 @@ export const TextOnlyModalContent = ({
       <Text variant="title-4-prominent-1">{title}</Text>
       <Text variant="body-3-default">{text}</Text>
       <Box gap="4">
-        <Button
-          variant="secondary"
-          label={primaryButtonText}
-          onPress={onPrimaryButtonPress}
-          width="fit"
-        />
-        <Button
-          variant="outlined"
-          label={secondaryButtonText}
-          onPress={onSecondaryButtonPress}
-          width="fit"
-        />
+        <Button variant="secondary" label={primaryButtonText} onPress={onPrimaryButtonPress} width="fit" />
+        <Button variant="outlined" label={secondaryButtonText} onPress={onSecondaryButtonPress} width="fit" />
       </Box>
     </Box>
   );
@@ -69,18 +59,8 @@ export const TextImageModalContent = ({
       <Text variant="title-4-prominent-1">{title}</Text>
       <Text variant="body-3-default">{text}</Text>
       <Box gap="4">
-        <Button
-          variant="secondary"
-          label={primaryButtonText}
-          onPress={onPrimaryButtonPress}
-          width="fit"
-        />
-        <Button
-          variant="outlined"
-          label={secondaryButtonText}
-          onPress={onSecondaryButtonPress}
-          width="fit"
-        />
+        <Button variant="secondary" label={primaryButtonText} onPress={onPrimaryButtonPress} width="fit" />
+        <Button variant="outlined" label={secondaryButtonText} onPress={onSecondaryButtonPress} width="fit" />
       </Box>
     </Box>
   );
@@ -110,24 +90,13 @@ export const InputModalContent = ({
         <Text variant="body-3-default">{text}</Text>
       </Box>
       <Box gap="8" mt="4">
-        <Input
-          variant="filled"
-          label="Email"
-          onChangeText={() => null}
-          value="john.doe@email.com"
-          placeholder=""
-        />
+        <Input variant="filled" label="Email" onChangeText={() => null} value="john.doe@email.com" placeholder="" />
         <Box flexDirection="row" alignItems="center" gap="2">
           <Checkbox checked={checkboxValue} onChange={onCheckboxChange} />
           <Text variant="label-1-default">{checkboxLabel}</Text>
         </Box>
         <Box gap="4">
-          <Button
-            variant="secondary"
-            label={primaryButtonText}
-            onPress={onPrimaryButtonPress}
-            width="fit"
-          />
+          <Button variant="secondary" label={primaryButtonText} onPress={onPrimaryButtonPress} width="fit" />
         </Box>
       </Box>
     </Box>
@@ -159,12 +128,7 @@ export const ImageOkayModalContent = ({
         {text}
       </Text>
       <Box alignItems="center">
-        <Button
-          variant="secondary"
-          label={primaryButtonText}
-          onPress={onPrimaryButtonPress}
-          width="l"
-        />
+        <Button variant="secondary" label={primaryButtonText} onPress={onPrimaryButtonPress} width="l" />
       </Box>
     </Box>
   );

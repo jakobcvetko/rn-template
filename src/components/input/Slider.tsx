@@ -1,13 +1,7 @@
 import { useTheme } from "@shopify/restyle";
 import React, { useState } from "react";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
-import {
-  clamp,
-  runOnJS,
-  useAnimatedStyle,
-  useSharedValue,
-  withTiming,
-} from "react-native-reanimated";
+import { clamp, runOnJS, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 
 import Box, { AnimatedBox } from "../Box";
 import Text from "../text/Text";
@@ -48,9 +42,7 @@ const Slider = ({ title, min, max, unit, onValueChange, disabled }: SliderProps)
     .onUpdate((e) => {
       if (disabled) return;
       thumbX.value = clamp(e.translationX + prevThumbX.value, 0, sliderWidth.value - KNOB_WIDTH);
-      const normalizedValue = Math.round(
-        (thumbX.value / (sliderWidth.value - KNOB_WIDTH)) * (max - min) + min,
-      );
+      const normalizedValue = Math.round((thumbX.value / (sliderWidth.value - KNOB_WIDTH)) * (max - min) + min);
       runOnJS(handleChange)(normalizedValue);
     })
     .onEnd(() => {
@@ -62,9 +54,7 @@ const Slider = ({ title, min, max, unit, onValueChange, disabled }: SliderProps)
       if (disabled) {
         return theme.colors["interactive-primary-disabled"];
       }
-      return isPressed
-        ? theme.colors["interactive-primary-pressed"]
-        : theme.colors["interactive-primary-idle"];
+      return isPressed ? theme.colors["interactive-primary-pressed"] : theme.colors["interactive-primary-idle"];
     };
 
     return {
@@ -114,12 +104,7 @@ const Slider = ({ title, min, max, unit, onValueChange, disabled }: SliderProps)
           }}
           flex={1}
         >
-          <AnimatedBox
-            backgroundColor="elevation-outline-1"
-            borderRadius="xs"
-            height={4}
-            style={trackStyle}
-          />
+          <AnimatedBox backgroundColor="elevation-outline-1" borderRadius="xs" height={4} style={trackStyle} />
           <AnimatedBox
             backgroundColor="interactive-primary-idle"
             borderRadius="xs"

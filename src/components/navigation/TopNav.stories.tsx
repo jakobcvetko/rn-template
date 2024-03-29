@@ -101,9 +101,7 @@ export const TopNav = {
             component={HomeScreen}
             options={{
               headerShown: true,
-              header: (props) => (
-                <TopNavComponent variant={args.variant} actions={actions} {...props} />
-              ),
+              header: (props) => <TopNavComponent variant={args.variant} actions={actions} {...props} />,
             }}
           />
         </Stack.Navigator>

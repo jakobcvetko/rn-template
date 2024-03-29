@@ -1,11 +1,7 @@
 import { useTheme } from "@shopify/restyle";
 import CloseIcon from "assets/icons/CloseIcon";
 import React from "react";
-import {
-  Modal as RNModal,
-  ModalProps as RNModalProps,
-  TouchableWithoutFeedback,
-} from "react-native";
+import { Modal as RNModal, ModalProps as RNModalProps, TouchableWithoutFeedback } from "react-native";
 
 import Box from "../Box";
 import Pressable from "../Pressable";
@@ -24,14 +20,7 @@ const Modal = ({ visible, onClose, children, ...rest }: ModalProps) => {
     <RNModal transparent visible={visible} animationType="fade" onRequestClose={onClose} {...rest}>
       <Box height="100%" flexDirection="row" alignItems="center" justifyContent="center">
         <TouchableWithoutFeedback onPress={onClose}>
-          <Box
-            position="absolute"
-            top={0}
-            left={0}
-            height="100%"
-            width="100%"
-            backgroundColor="elevation-surface-2"
-          />
+          <Box position="absolute" top={0} left={0} height="100%" width="100%" backgroundColor="elevation-surface-2" />
         </TouchableWithoutFeedback>
         <Box backgroundColor="interactive-primary-on" margin="4" borderRadius="ml" flex={1}>
           <Box alignItems="flex-end">

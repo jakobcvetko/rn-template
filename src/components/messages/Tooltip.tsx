@@ -1,13 +1,7 @@
 // TODO: improve the tooltip component!
 
 import React, { PropsWithChildren, useEffect, useMemo, useRef, useState } from "react";
-import {
-  GestureResponderEvent,
-  LayoutChangeEvent,
-  TouchableOpacity,
-  useWindowDimensions,
-  Modal,
-} from "react-native";
+import { GestureResponderEvent, LayoutChangeEvent, TouchableOpacity, useWindowDimensions, Modal } from "react-native";
 
 import Box from "../Box";
 import Pressable from "../Pressable";
@@ -75,9 +69,7 @@ const Tooltip = ({ text, position = "top-center", isOpen, onTouch, children }: T
     if (!isOpen || isPositionSet) return;
 
     // Default to trigger position
-    triggerRef.current?.measure((_x, _y, _width, _height, px, py) =>
-      setPressPosition({ x: px, y: py }),
-    );
+    triggerRef.current?.measure((_x, _y, _width, _height, px, py) => setPressPosition({ x: px, y: py }));
   }, [isOpen, isPositionSet]);
 
   const tooltipPosition: Position = useMemo(() => {
@@ -245,11 +237,7 @@ const Tooltip = ({ text, position = "top-center", isOpen, onTouch, children }: T
 
   return (
     <>
-      <TouchableOpacity
-        onPress={handleShowInfoClick}
-        onLayout={handleTriggerLayout}
-        ref={triggerRef}
-      >
+      <TouchableOpacity onPress={handleShowInfoClick} onLayout={handleTriggerLayout} ref={triggerRef}>
         {children}
       </TouchableOpacity>
       <Modal
@@ -268,12 +256,7 @@ const Tooltip = ({ text, position = "top-center", isOpen, onTouch, children }: T
           onLayout={handleContentLayout}
           style={{ left: tooltipPosition.x, top: tooltipPosition.y }}
         >
-          <Box
-            paddingHorizontal="3"
-            paddingVertical="2"
-            borderRadius="sm"
-            backgroundColor="interactive-secondary-idle"
-          >
+          <Box paddingHorizontal="3" paddingVertical="2" borderRadius="sm" backgroundColor="interactive-secondary-idle">
             <Text variant="body-4-prominent-1" color="text-inverted-tertiary">
               {text}
             </Text>

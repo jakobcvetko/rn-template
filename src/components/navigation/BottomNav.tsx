@@ -87,9 +87,7 @@ const BottomNav = ({ state, descriptors, navigation }: BottomTabBarProps) => {
             <Text
               variant="label-3-prominent-1"
               style={{
-                color: isFocused
-                  ? theme.colors["interactive-icon-idle-2"]
-                  : theme.colors["text-default-tertiary"],
+                color: isFocused ? theme.colors["interactive-icon-idle-2"] : theme.colors["text-default-tertiary"],
               }}
             >
               {label}

@@ -26,19 +26,14 @@ const variables = theme.stylesheet.rules
 
 const colors: Record<string, string> = {};
 
-const notBaseColorVariables = variables.filter((variable) =>
-  variable.value?.includes("--base-palette"),
-);
+const notBaseColorVariables = variables.filter((variable) => variable.value?.includes("--base-palette"));
 
 for (const colorVariable of notBaseColorVariables) {
   if (!colorVariable.property || !colorVariable.value) {
     continue;
   }
 
-  const colorName = colorVariable.property
-    .replace("-default-value", "")
-    .replace("-light", "")
-    .replace("--", "");
+  const colorName = colorVariable.property.replace("-default-value", "").replace("-light", "").replace("--", "");
 
   colors[colorName] = ThemegenUtils.resolveVariableValue(colorVariable.value, variables);
 }
@@ -48,8 +43,7 @@ for (const colorVariable of notBaseColorVariables) {
 const borderRadii: Record<string, number> = {};
 
 const borderRadiusVariables = variables.filter(
-  (variable) =>
-    variable.property?.includes("--border-radius") || variable.value?.includes("--border-radius"),
+  (variable) => variable.property?.includes("--border-radius") || variable.value?.includes("--border-radius"),
 );
 
 for (const borderRadiusVariable of borderRadiusVariables) {

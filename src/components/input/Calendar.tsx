@@ -17,12 +17,7 @@ export interface CalendarProps {
   label: string;
 }
 
-const Calendar = ({
-  date,
-  setDate,
-  label,
-  ...rest
-}: CalendarProps & Partial<DatePickerSingleProps>) => {
+const Calendar = ({ date, setDate, label, ...rest }: CalendarProps & Partial<DatePickerSingleProps>) => {
   const theme = useTheme<Theme>();
 
   const handleChange = (change: { date: DateType }) => {

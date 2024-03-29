@@ -35,8 +35,7 @@ const PillButton = ({
       if (!theme?.pillVariants[variant]) {
         return "transparent";
       }
-      const { backgroundColor, backgroundColorPressed, backgroundColorDisabled } =
-        theme.pillVariants[variant];
+      const { backgroundColor, backgroundColorPressed, backgroundColorDisabled } = theme.pillVariants[variant];
 
       if (disabled) return backgroundColorDisabled as ThemeColor;
       if (pressed) return backgroundColorPressed as ThemeColor;

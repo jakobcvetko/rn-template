@@ -67,18 +67,10 @@ const ToastContent = ({
       {hasActions && (
         <Box flexDirection="row" marginRight="2" style={{ marginLeft: "auto" }}>
           {!!primaryActionLabel && (
-            <TextButton
-              variant="toast"
-              label={primaryActionLabel}
-              onPress={() => onPrimaryActionPress?.()}
-            />
+            <TextButton variant="toast" label={primaryActionLabel} onPress={() => onPrimaryActionPress?.()} />
           )}
           {secondaryActionLabel && (
-            <TextButton
-              variant="toast"
-              label={secondaryActionLabel}
-              onPress={() => onSecondaryActionPress?.()}
-            />
+            <TextButton variant="toast" label={secondaryActionLabel} onPress={() => onSecondaryActionPress?.()} />
           )}
           {showCloseButton && (
             <IconButton

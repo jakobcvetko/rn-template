@@ -3,11 +3,11 @@ name: Build and Submit staging
 on:
   push:
     branches:
-      - 'main'
+      - "main"
 
 jobs:
   eas-build:
-    name: 'Build and Submit'
+    name: "Build and Submit"
     uses: ./.github/workflows/eas-build.yml
     with:
       profile: staging

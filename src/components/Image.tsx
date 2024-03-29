@@ -23,10 +23,7 @@ type ImageProps = BoxProps<Theme> &
   LayoutProps<Theme> &
   ExpoImageProps;
 
-const Image = createRestyleComponent<ImageProps, Theme>(
-  [spacing, visible, color, layout],
-  createBox<Theme>(ExpoImage),
-);
+const Image = createRestyleComponent<ImageProps, Theme>([spacing, visible, color, layout], createBox<Theme>(ExpoImage));
 
 export const AnimatedImage = Animated.createAnimatedComponent(Image);
 

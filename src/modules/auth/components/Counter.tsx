@@ -16,12 +16,7 @@ const Counter = () => {
       <Box>
         <Text>Redux count: {count}</Text>
         <Box flexDirection="row" marginVertical="4" gap="4">
-          <Button
-            variant="primary"
-            label="Decrement"
-            onPress={() => dispatch(decrement())}
-            disabled={count === 0}
-          />
+          <Button variant="primary" label="Decrement" onPress={() => dispatch(decrement())} disabled={count === 0} />
           <Button variant="primary" label="Increment" onPress={() => dispatch(increment())} />
         </Box>
       </Box>

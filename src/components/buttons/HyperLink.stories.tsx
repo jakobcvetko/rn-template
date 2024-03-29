@@ -18,8 +18,8 @@ export const HyperLink = {
       <ScrollView>
         <Box p="2" gap="2">
           <Text>
-            Space is big. You just won't believe how vastly, hugely, mind-bogglingly big it is. I
-            mean, you may think it's a long way down the road to the chemist's, but that's just{" "}
+            Space is big. You just won't believe how vastly, hugely, mind-bogglingly big it is. I mean, you may think
+            it's a long way down the road to the chemist's, but that's just{" "}
             <HyperLinkComponent url="https://www.povio.com">peanuts</HyperLinkComponent> to space.
           </Text>
         </Box>

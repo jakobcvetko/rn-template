@@ -13,8 +13,7 @@ const meta = {
   component: Box,
   decorators: [],
   args: {
-    message:
-      "This is a default sample of text, in order to display a recommended maximum of two lines.",
+    message: "This is a default sample of text, in order to display a recommended maximum of two lines.",
     variant: "neutral" as ToastVariant,
     primaryActionLabel: "Primary",
     secondaryActionLabel: "Secondary",

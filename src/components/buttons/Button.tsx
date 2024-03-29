@@ -49,8 +49,7 @@ const Button = ({
       if (!theme?.buttonVariants[variant]) {
         return "transparent";
       }
-      const { backgroundColor, backgroundColorPressed, backgroundColorDisabled } =
-        theme.buttonVariants[variant];
+      const { backgroundColor, backgroundColorPressed, backgroundColorDisabled } = theme.buttonVariants[variant];
 
       if (disabled) return backgroundColorDisabled as ThemeColor;
       if (pressed) return backgroundColorPressed as ThemeColor;
@@ -64,8 +63,7 @@ const Button = ({
       if (!theme?.buttonVariants[variant]) {
         return "transparent";
       }
-      const { borderColor, borderColorPressed, borderColorDisabled } =
-        theme.buttonVariants[variant];
+      const { borderColor, borderColorPressed, borderColorDisabled } = theme.buttonVariants[variant];
 
       if (disabled) return borderColorDisabled as ThemeColor;
       if (pressed) return borderColorPressed as ThemeColor;
@@ -144,7 +142,11 @@ const Button = ({
       {leftElement && !loading && (
         <Box width={24} height={24}>
           {cloneElement(leftElement as ReactElement, {
-            style: [{ color: labelParsableColor }],
+            style: [
+              {
+                color: labelParsableColor,
+              },
+            ],
           })}
         </Box>
       )}
@@ -154,7 +156,11 @@ const Button = ({
       {rightElement && !loading && (
         <Box width={24} height={24}>
           {cloneElement(rightElement as ReactElement, {
-            style: [{ color: labelParsableColor }],
+            style: [
+              {
+                color: labelParsableColor,
+              },
+            ],
           })}
         </Box>
       )}

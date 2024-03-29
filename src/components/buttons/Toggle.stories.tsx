@@ -29,13 +29,7 @@ export default meta;
 const WrappedToggle = ({ args }: { args: ToggleProps }) => {
   const [checked, setChecked] = useState(false);
 
-  return (
-    <ToggleComponent
-      checked={checked}
-      disabled={args.disabled}
-      onChange={() => setChecked(!checked)}
-    />
-  );
+  return <ToggleComponent checked={checked} disabled={args.disabled} onChange={() => setChecked(!checked)} />;
 };
 
 export const Toggle = {

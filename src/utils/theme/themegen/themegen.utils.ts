@@ -33,8 +33,7 @@ export namespace ThemegenUtils {
       const variableName = normalizedVariable.replace("var(--", "").replace(")", "");
 
       const resolvedVariable = variables.find(
-        (v) =>
-          v.property === `--${variableName}` || v.property === `--${variableName}-default-value`,
+        (v) => v.property === `--${variableName}` || v.property === `--${variableName}-default-value`,
       )?.value;
 
       if (!resolvedVariable) {

@@ -44,12 +44,7 @@ export const FAB = {
 
     return (
       <Box alignItems="center" height="100%">
-        <FABComponent
-          variant={args.variant}
-          disabled={args.disabled}
-          onPress={() => null}
-          icon={<InfoIcon />}
-        />
+        <FABComponent variant={args.variant} disabled={args.disabled} onPress={() => null} icon={<InfoIcon />} />
       </Box>
     );
   },

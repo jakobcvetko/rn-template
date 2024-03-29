@@ -100,11 +100,7 @@ const Select = ({
   const inputColor = getInputColor(pressed);
   const parsedInputColor = theme.colors[inputColor];
 
-  const SelectSingleItem = ({
-    item,
-  }: {
-    item: { label: string; value: string; sublabel?: string };
-  }) => {
+  const SelectSingleItem = ({ item }: { item: { label: string; value: string; sublabel?: string } }) => {
     const isSelected = selectedValue === item.value;
     return (
       <ListItem
@@ -117,11 +113,7 @@ const Select = ({
     );
   };
 
-  const SelectMultipleItem = ({
-    item,
-  }: {
-    item: { label: string; value: string; sublabel?: string };
-  }) => {
+  const SelectMultipleItem = ({ item }: { item: { label: string; value: string; sublabel?: string } }) => {
     const singleIsSelected = selectedValue.includes(item.value);
     return (
       <ListItem
@@ -163,11 +155,7 @@ const Select = ({
         </Box>
       );
     }
-    return type === "single" ? (
-      <SelectSingleItem item={item} />
-    ) : (
-      <SelectMultipleItem item={item} />
-    );
+    return type === "single" ? <SelectSingleItem item={item} /> : <SelectMultipleItem item={item} />;
   };
 
   const parsedItems = [

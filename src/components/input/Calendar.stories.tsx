@@ -47,11 +47,7 @@ const WrappedCalendar = () => {
         onPress={() => setCalendarVisible(true)}
       />
       <DrawerComponent visible={calendarVisible} onClose={() => setCalendarVisible(false)}>
-        <CalendarComponent
-          label="When is your event?"
-          date={calendarDate}
-          setDate={handleSetDate}
-        />
+        <CalendarComponent label="When is your event?" date={calendarDate} setDate={handleSetDate} />
       </DrawerComponent>
     </Box>
   );

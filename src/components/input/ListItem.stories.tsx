@@ -36,9 +36,7 @@ export const ListItem = {
             </Text>
             <FlatList
               data={DATA_FLAT_LIST}
-              renderItem={({ item }) => (
-                <ListItemComponent label={item.label} selected={item.selected} />
-              )}
+              renderItem={({ item }) => <ListItemComponent label={item.label} selected={item.selected} />}
               keyExtractor={(item) => item.id}
             />
             <Text variant="body-2-prominent-1" marginVertical="4">
@@ -52,12 +50,8 @@ export const ListItem = {
                     label={item.label}
                     selected={item.selected}
                     variant="action"
-                    leftElement={
-                      <TextButton variant="primary" label="Action" onPress={() => null} />
-                    }
-                    rightElement={
-                      <TextButton variant="secondary" label="Action" onPress={() => null} />
-                    }
+                    leftElement={<TextButton variant="primary" label="Action" onPress={() => null} />}
+                    rightElement={<TextButton variant="secondary" label="Action" onPress={() => null} />}
                   />
                 </Box>
               )}
@@ -69,12 +63,7 @@ export const ListItem = {
             <FlatList
               data={DATA_DRAWER_SINGLE}
               renderItem={({ item }) => (
-                <ListItemComponent
-                  variant="single"
-                  label={item.label}
-                  selected={item.selected}
-                  onPress={() => null}
-                />
+                <ListItemComponent variant="single" label={item.label} selected={item.selected} onPress={() => null} />
               )}
               keyExtractor={(item) => item.id}
             />

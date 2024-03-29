@@ -54,12 +54,7 @@ const Checkbox = ({ checked, onChange, disabled, ...rest }: CheckboxProps) => {
         justifyContent="center"
         backgroundColor={backgroundColor}
       >
-        <Box
-          width={checked ? 0 : 16}
-          height={checked ? 0 : 16}
-          backgroundColor={textColor}
-          borderRadius="xs"
-        />
+        <Box width={checked ? 0 : 16} height={checked ? 0 : 16} backgroundColor={textColor} borderRadius="xs" />
         {checked === true && <CheckIcon color={calculatedTextColor} />}
         {checked === "indeterminate" && <IndeterminateIcon color={calculatedTextColor} />}
       </Box>

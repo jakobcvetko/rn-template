@@ -4,12 +4,7 @@ import InfoIcon from "assets/icons/InfoIcon";
 import IconButtonComponent, { IconButtonProps } from "./IconButton";
 import Box from "../Box";
 
-import {
-  IconButtonSizeEnum,
-  IconButtonSize,
-  IconButtonVariant,
-  IconButtonVariantEnum,
-} from "@/types";
+import { IconButtonSizeEnum, IconButtonSize, IconButtonVariant, IconButtonVariantEnum } from "@/types";
 import { withPadding } from "@/utils/storybook";
 import { Theme } from "@/utils/theme/restyleTheme";
 

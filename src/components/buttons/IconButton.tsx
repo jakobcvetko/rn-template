@@ -19,14 +19,7 @@ export interface IconButtonProps extends PressableProps {
   disabled?: boolean;
 }
 
-const IconButton = ({
-  variant = "primary",
-  size = "m",
-  icon,
-  disabled,
-  loading,
-  ...rest
-}: IconButtonProps) => {
+const IconButton = ({ variant = "primary", size = "m", icon, disabled, loading, ...rest }: IconButtonProps) => {
   const theme = useTheme<Theme>();
   const [pressed, setPressed] = useState(false);
 
@@ -37,8 +30,7 @@ const IconButton = ({
       if (!theme?.iconButtonVariants[variant]) {
         return "transparent";
       }
-      const { backgroundColor, backgroundColorPressed, backgroundColorDisabled } =
-        theme.iconButtonVariants[variant];
+      const { backgroundColor, backgroundColorPressed, backgroundColorDisabled } = theme.iconButtonVariants[variant];
 
       if (disabled) return backgroundColorDisabled as ThemeColor;
       if (pressed) return backgroundColorPressed as ThemeColor;
@@ -51,8 +43,7 @@ const IconButton = ({
       if (!theme?.iconButtonVariants[variant]) {
         return "transparent";
       }
-      const { borderColor, borderColorPressed, borderColorDisabled } =
-        theme.iconButtonVariants[variant];
+      const { borderColor, borderColorPressed, borderColorDisabled } = theme.iconButtonVariants[variant];
 
       if (disabled) return borderColorDisabled as ThemeColor;
       if (pressed) return borderColorPressed as ThemeColor;

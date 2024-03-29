@@ -54,13 +54,7 @@ const Toggle = ({ onChange, checked, disabled }: ToggleProps) => {
       onPressOut={() => setPressed(false)}
       hitSlop={{ bottom: hitSlop, top: hitSlop, left: hitSlop, right: hitSlop }}
     >
-      <AnimatedBox
-        backgroundColor={backgroundColor}
-        width={40}
-        height={24}
-        borderRadius="full"
-        justifyContent="center"
-      >
+      <AnimatedBox backgroundColor={backgroundColor} width={40} height={24} borderRadius="full" justifyContent="center">
         <AnimatedBox
           width={19}
           height={19}
