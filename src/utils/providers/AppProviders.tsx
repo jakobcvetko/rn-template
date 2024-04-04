@@ -3,7 +3,6 @@ import React, { FC, PropsWithChildren } from "react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import GestureHandlerProvider from "./GestureHandlerProvider";
-import ReactReduxProvider from "./ReactReduxProvider";
 import RestyleThemeProvider from "./RestyleThemeProvider";
 import TanstackQueryProvider from "./TanstackQueryProvider";
 
@@ -32,7 +31,6 @@ export const combineProviders = (...components: PropsWithChildren<FC>[]): PropsW
 const providers = [
   SafeAreaProvider,
   RestyleThemeProvider,
-  ReactReduxProvider,
   TanstackQueryProvider,
   GestureHandlerProvider,
   BottomSheetModalProvider,

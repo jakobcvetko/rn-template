@@ -32,7 +32,7 @@ The structure below is shortened for brevity and shows the most important folder
 - `modules` - specific functionalities grouped in one place
 - `navigation` - navigation setup
 - `types` - custom Typescript types
-- `utils` - general helper functions, theme, api, Redux
+- `utils` - general helper functions, theme, api
 
 Refer to documentation for each folder / module for more information.
 
