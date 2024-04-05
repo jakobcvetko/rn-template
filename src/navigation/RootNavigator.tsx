@@ -8,6 +8,7 @@ import { StackParamList } from "./types";
 import TopNav from "@/components/navigation/TopNav";
 import HomeScreen from "@/modules/auth/screens/HomeScreen";
 import LoginScreen from "@/modules/auth/screens/LoginScreen";
+import { CreateFlowerScreen, FlowersListScreen } from "@/modules/flowers/screens";
 import RepositoryScreen from "@/modules/repo/screens/RepositoryScreen";
 import { Theme } from "@/utils/theme/restyleTheme";
 
@@ -44,6 +45,21 @@ export const RootNavigator = () => {
           name="Repository"
           component={RepositoryScreen}
           options={{
+            header: (props) => <TopNav variant="side" {...props} />,
+          }}
+        />
+        <Stack.Screen
+          name="FlowersList"
+          component={FlowersListScreen}
+          options={{
+            header: (props) => <TopNav variant="side" {...props} />,
+          }}
+        />
+        <Stack.Screen
+          name="CreateFlower"
+          component={CreateFlowerScreen}
+          options={{
+            presentation: "modal",
             header: (props) => <TopNav variant="side" {...props} />,
           }}
         />

@@ -25,7 +25,7 @@ const HomeScreen = ({ navigation }: HomeScreenProps) => {
           <Image width={200} height={200} source="https://picsum.photos/seed/200/3000/2000" contentFit="contain" />
         </Box>
         <Counter />
-        <Button label="Go to Repository" onPress={() => navigation.navigate("Repository")} variant="secondary" />
+        <Button label="Go to Flowers List" onPress={() => navigation.navigate("FlowersList")} variant="secondary" />
       </Box>
     </ScrollView>
   );

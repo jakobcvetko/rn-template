@@ -21,7 +21,7 @@ export interface InputProps extends BoxProps<Theme> {
   required?: boolean;
   helperText?: string;
   onChangeText: (text: string) => void;
-  value: string;
+  value?: string;
   loading?: boolean;
   disabled?: boolean;
   leftElement?: ReactNode;
@@ -55,6 +55,7 @@ const Input = ({
   const theme = useTheme<Theme>();
   const [active, setActive] = useState(false);
   const inputRef = useRef<RNTextInput>(null);
+  const currentValueLength = value?.length ?? 0;
 
   const handleFocus = () => {
     inputRef?.current?.focus();
@@ -172,7 +173,7 @@ const Input = ({
         {!!limit && (
           <Box flexShrink={0}>
             <Text variant="label-3-default" color={error ? "informational-error" : "text-default-tertiary"}>
-              {value.length}/{limit}
+              {currentValueLength}/{limit}
             </Text>
           </Box>
         )}
