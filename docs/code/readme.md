@@ -15,6 +15,7 @@ This document contains information about the code in this project. It is meant t
 - [Data fetching flow](./data-fetching-flow.md)
 - [State management](./state-management.md)
 - [Fonts](./fonts.md)
+- [Unit Testing](./unit-testing.md)
 - [Template sync](./template-sync.md)
 
 ## Template instructions

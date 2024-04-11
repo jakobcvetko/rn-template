@@ -1,4 +1,5 @@
 {
+    "prettier.configPath": "./.prettierrc",
     "workbench.colorCustomizations": {
         "activityBar.background": "#510360",
         "titleBar.activeBackground": "#720486",

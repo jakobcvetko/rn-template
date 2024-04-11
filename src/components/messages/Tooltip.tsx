@@ -1,7 +1,14 @@
 // TODO: improve the tooltip component!
 
 import React, { PropsWithChildren, useEffect, useMemo, useRef, useState } from "react";
-import { GestureResponderEvent, LayoutChangeEvent, TouchableOpacity, useWindowDimensions, Modal } from "react-native";
+import {
+  GestureResponderEvent,
+  LayoutChangeEvent,
+  TouchableOpacity,
+  useWindowDimensions,
+  Modal,
+  AccessibilityRole,
+} from "react-native";
 
 import Box from "../Box";
 import Pressable from "../Pressable";
@@ -237,7 +244,12 @@ const Tooltip = ({ text, position = "top-center", isOpen, onTouch, children }: T
 
   return (
     <>
-      <TouchableOpacity onPress={handleShowInfoClick} onLayout={handleTriggerLayout} ref={triggerRef}>
+      <TouchableOpacity
+        accessibilityRole={"tooltip" as AccessibilityRole}
+        onPress={handleShowInfoClick}
+        onLayout={handleTriggerLayout}
+        ref={triggerRef}
+      >
         {children}
       </TouchableOpacity>
       <Modal

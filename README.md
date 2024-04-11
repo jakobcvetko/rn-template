@@ -13,6 +13,7 @@ This is a template for a React Native project, which includes tooling and config
 - Font optimization
 - Image optimization
 - Design system
+- Unit testing
 
 For more information, consult the documentation at [docs/readme.md](docs/readme.md).
 

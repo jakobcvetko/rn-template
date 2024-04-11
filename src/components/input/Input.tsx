@@ -88,6 +88,8 @@ const Input = ({
 
   return (
     <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${label} - outer`}
       pb="2"
       onPress={handleFocus}
       width="100%"
@@ -137,6 +139,7 @@ const Input = ({
           onPressIn={onPress}
           value={value}
           editable={!disabled && !onPress}
+          accessibilityLabel={label}
           placeholder={placeholder}
           placeholderTextColor={theme.colors["text-default-tertiary"]}
           style={{
@@ -150,7 +153,7 @@ const Input = ({
         {rightElement && !loading && type !== "textArea" && <Box>{rightElement}</Box>}
         {loading && (
           <Box>
-            <ActivityIndicator />
+            <ActivityIndicator accessible accessibilityRole="spinbutton" accessibilityLabel={`${label} - loading...`} />
           </Box>
         )}
       </Box>

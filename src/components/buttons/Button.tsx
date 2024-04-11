@@ -110,6 +110,7 @@ const Button = ({
 
   return (
     <Pressable
+      accessibilityRole="button"
       backgroundColor={backgroundColor}
       borderColor={borderColor}
       borderWidth={BORDER_WIDTH}
@@ -136,7 +137,13 @@ const Button = ({
     >
       {loading && modifiedLoaderPosition === "left" && (
         <Box width={24} height={24} alignItems="center" justifyContent="center">
-          <ActivityIndicator color={labelParsableColor} size="small" />
+          <ActivityIndicator
+            accessible
+            accessibilityRole="spinbutton"
+            accessibilityLabel={`${label} - loading...`}
+            color={labelParsableColor}
+            size="small"
+          />
         </Box>
       )}
       {leftElement && !loading && (
@@ -166,7 +173,13 @@ const Button = ({
       )}
       {loading && modifiedLoaderPosition === "right" && (
         <Box width={24} height={24} alignItems="center" justifyContent="center">
-          <ActivityIndicator color={labelParsableColor} size="small" />
+          <ActivityIndicator
+            accessible
+            accessibilityRole="spinbutton"
+            accessibilityLabel={`${label} - loading...`}
+            color={labelParsableColor}
+            size="small"
+          />
         </Box>
       )}
     </Pressable>
