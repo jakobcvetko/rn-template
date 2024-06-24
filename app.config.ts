@@ -34,6 +34,7 @@ const config: ExpoConfig = {
   },
   plugins: [
     [
+      "expo-font",
       "@sentry/react-native/expo",
       // If you are using EAS Build, you can set the environment variable by creating a secret named SENTRY_AUTH_TOKEN.
       // {
