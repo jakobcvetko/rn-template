@@ -1,4 +1,4 @@
-import AppProviders from "../src/utils/providers/AppProviders";
+import AppProviders from "../utils/providers/AppProviders";
 import type { Preview } from "@storybook/react";
 import React from "react";
 import Toastable from "react-native-toastable";

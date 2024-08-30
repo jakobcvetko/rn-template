@@ -11,7 +11,7 @@ Inside the `src/data` folder there are folders grouped by domains (for example `
   - validate forms before sending data to the API
   - TS types for DTOs will be generated and exported from here as well
 - `<domain>.api.ts`: Here is where we define API endpoints that a given domain will use. Note that this file doesn't handle API state or anything - it sole purpose is to have the API interface for the domain defined.
-- `<domain>.queries.ts`: Here is where we define queries/mutation using `@tanstack/react-query`. These hooks will later be consumed by components fetching/submitting data. 
+- `<domain>.queries.ts`: Here is where we define queries/mutation using `@tanstack/react-query`. These hooks will later be consumed by components fetching/submitting data.
 
 ## Caching
 
