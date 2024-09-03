@@ -3,6 +3,7 @@ import { ExpoConfig } from "expo/config";
 const config: ExpoConfig = {
   name: "react-native-template",
   slug: "react-native-template",
+  scheme: "react-native-template",
   version: "1.0.0",
   orientation: "portrait",
   icon: "./assets/icon.png",
@@ -33,15 +34,14 @@ const config: ExpoConfig = {
     tsconfigPaths: true,
   },
   plugins: [
-    [
-      "expo-font",
-      "@sentry/react-native/expo",
-      // If you are using EAS Build, you can set the environment variable by creating a secret named SENTRY_AUTH_TOKEN.
-      // {
-      //   organization: process.env.SENTRY_ORG,
-      //   project: process.env.SENTRY_PROJECT,
-      // },
-    ],
+    "expo-font",
+    "@sentry/react-native/expo",
+    "expo-router",
+    // If you are using EAS Build, you can set the environment variable by creating a secret named SENTRY_AUTH_TOKEN.
+    // {
+    //   organization: process.env.SENTRY_ORG,
+    //   project: process.env.SENTRY_PROJECT,
+    // },
   ],
 };
 
