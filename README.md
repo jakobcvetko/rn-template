@@ -35,4 +35,4 @@ The goal of this template is to contain all of the patterns that we use at Povio
 
 ## Responsible maintainers
 
-- [Janez Čadež](mailto:janez.cadez@povio.com)
+- [Žiga Krašovec](mailto:ziga.krasovec@povio.com)
