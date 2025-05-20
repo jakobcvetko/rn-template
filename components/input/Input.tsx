@@ -109,7 +109,7 @@ const Input = ({
         <Box flexDirection="row" alignItems="center">
           {required && <Text color="informational-error">*</Text>}
           {tooltipText && (
-            <Tooltip text={tooltipText} position="right-center">
+            <Tooltip text={tooltipText} position="right">
               <InfoIcon color={theme.colors["interactive-icon-pressed"]} />
             </Tooltip>
           )}

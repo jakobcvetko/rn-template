@@ -21,11 +21,7 @@ const CreateFlowerScreen = () => {
   });
 
   useEffect(() => {
-    navigation.setOptions({
-      headerShown: true,
-      title: "Create Flower",
-      presentation: "modal",
-    });
+    navigation.setOptions({ title: "Create Flower", presentation: "modal" });
   }, [navigation]);
 
   const handleFormSubmit = (values: CreateFlowerValues) => {

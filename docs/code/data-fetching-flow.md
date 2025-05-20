@@ -4,7 +4,7 @@ This doc describes how the data flows from the backend to the frontend and into 
 
 ## High-level overview
 
-Inside the `src/data` folder there are folders grouped by domains (for example `auth`, `user`, `flowers`, ...). Each of these domains has the following files:
+Inside the `data` folder there are folders grouped by domains (for example `auth`, `user`, `flowers`, ...). Each of these domains has the following files:
 
 - `<domain>.models.ts`: Here is where we define zod models (schemas). These schemas will later be used to:
   - ensure type-safety when we fetch the API by parsing the response data
@@ -15,7 +15,7 @@ Inside the `src/data` folder there are folders grouped by domains (for example `
 
 ## Caching
 
-Tanstack Query uses a concept of Query Caching with Keys. We define keys in the `src/data/<domain>/<domain>.queries.ts`
+Tanstack Query uses a concept of Query Caching with Keys. We define keys in the `data/<domain>/<domain>.queries.ts`
 
 ## Template instructions
 

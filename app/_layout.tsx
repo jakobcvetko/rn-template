@@ -56,7 +56,7 @@ const RootLayout = () => {
           <Stack screenOptions={{ headerShown: false }}>
             <Stack.Screen name="home/index" />
             <Stack.Screen name="flower-list/index" />
-            <Stack.Screen name="flower-list/create/index" />
+            <Stack.Screen name="flower-list/create/index" options={{ headerShown: true }} />
             <Stack.Screen name="(tabs)" />
           </Stack>
         </Box>

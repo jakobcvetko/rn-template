@@ -1,9 +1,10 @@
-import Box from "components/Box";
-import Button from "components/buttons/Button";
-import Text from "components/text/Text";
 import React from "react";
 
 import { useCounterStore } from "../stores/userStore";
+
+import Box from "@/components/Box";
+import Button from "@/components/buttons/Button";
+import Text from "@/components/text/Text";
 
 const Counter = () => {
   const { count, decrement, increment } = useCounterStore();

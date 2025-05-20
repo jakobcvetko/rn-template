@@ -1,4 +1,4 @@
-import React, { PropsWithChildren, useEffect, useMemo, useRef, useState } from "react";
+import { ComponentRef, PropsWithChildren, useEffect, useMemo, useRef, useState } from "react";
 import {
   GestureResponderEvent,
   LayoutChangeEvent,
@@ -40,26 +40,20 @@ interface TriggerLayout {
 const DEFAULT_PADDING = 32;
 
 const Tooltip = ({ text, position = "bottom", isOpen, onTouch, children }: TooltipProps) => {
-  const triggerRef = useRef<TouchableOpacity>(null);
+  const triggerRef = useRef<ComponentRef<typeof TouchableOpacity>>(null);
 
   const dimensions = useWindowDimensions();
 
   const [max_width, setMaxWidth] = useState(MAX_WIDTH);
   const [showTooltip, setShowTooltip] = useState(false);
-  const [contentSize, setContentSize] = useState<Size>({
-    width: 0,
-    height: 0,
-  });
+  const [contentSize, setContentSize] = useState<Size>({ width: 0, height: 0 });
   const [triggerSize, setTriggerSize] = useState<TriggerLayout>({
     width: 0,
     height: 0,
     x: 0,
     y: 0,
   });
-  const [pressPosition, setPressPosition] = useState<Position>({
-    x: 0,
-    y: 0,
-  });
+  const [pressPosition, setPressPosition] = useState<Position>({ x: 0, y: 0 });
 
   const isPositionSet = !!(pressPosition.x && pressPosition.y);
   const shouldShowToolTip = isOpen === undefined ? showTooltip : isPositionSet && isOpen;

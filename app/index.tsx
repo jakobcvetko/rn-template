@@ -6,14 +6,10 @@ import Button from "../components/buttons/Button";
 
 const Login = () => {
   const router = useRouter();
-
   const navigation = useNavigation();
 
   useEffect(() => {
-    navigation.setOptions({
-      headerShown: false,
-      title: "Login Screen",
-    });
+    navigation.setOptions({ headerShown: false, title: "Login Screen" });
   }, [navigation]);
 
   const handleLogin = () => {

@@ -2,7 +2,7 @@ module.exports = {
   preset: "jest-expo",
   setupFilesAfterEnv: ["./jest.setup.ts"],
   transform: {
-    "^.+\\.(js|jsx)$": "babel-jest",
+    "^.+\\.(js|jsx)$": ["babel-jest", { caller: { preserveEnvVars: true } }],
     "^.+\\.(ts|tsx)?$": ["ts-jest", { tsconfig: { jsx: "react-jsx" } }],
   },
   transformIgnorePatterns: [

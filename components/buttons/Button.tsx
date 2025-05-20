@@ -1,6 +1,6 @@
 import { useTheme } from "@shopify/restyle";
 import React, { ReactElement, ReactNode, cloneElement, useCallback, useState } from "react";
-import { ActivityIndicator, ViewStyle } from "react-native";
+import { ActivityIndicator, TextProps, ViewStyle } from "react-native";
 
 import { ButtonSize, ButtonVariant, ButtonWidth, LoaderPosition } from "./../../types";
 import { Theme, ThemeColor } from "./../../utils/theme/restyleTheme";
@@ -147,13 +147,7 @@ const Button = ({
       )}
       {leftElement && !loading && (
         <Box width={24} height={24}>
-          {cloneElement(leftElement as ReactElement, {
-            style: [
-              {
-                color: labelParsableColor,
-              },
-            ],
-          })}
+          {cloneElement(leftElement as ReactElement<TextProps>, { style: [{ color: labelParsableColor }] })}
         </Box>
       )}
       <Text variant="label-2-prominent-1" color={labelColor}>
@@ -161,13 +155,7 @@ const Button = ({
       </Text>
       {rightElement && !loading && (
         <Box width={24} height={24}>
-          {cloneElement(rightElement as ReactElement, {
-            style: [
-              {
-                color: labelParsableColor,
-              },
-            ],
-          })}
+          {cloneElement(rightElement as ReactElement<TextProps>, { style: [{ color: labelParsableColor }] })}
         </Box>
       )}
       {loading && modifiedLoaderPosition === "right" && (

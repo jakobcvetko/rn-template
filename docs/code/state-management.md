@@ -4,7 +4,7 @@ This project uses Zustand for state management. While Zustand is not the most so
 
 ## Creating a new store
 
-A store slice should be created under the domain folder inside the `src/modules/[domain]/stores`. For each domain, you are encouraged to create as many small stores as you need. Make sure to properly type them and only export the hooks from the namespace.
+A store slice should be created under the domain folder inside the `modules/[domain]/stores`. For each domain, you are encouraged to create as many small stores as you need. Make sure to properly type them and only export the hooks from the namespace.
 
 ### When not to create a store
 

@@ -1,8 +1,8 @@
 import { useRouter } from "expo-router";
 import { TouchableOpacity } from "react-native";
 
-import Box from "../../../components/Box";
-import Text from "../../../components/text/Text";
+import Box from "@/components/Box";
+import Text from "@/components/text/Text";
 
 type FlowerListItemProps = {
   name: string;

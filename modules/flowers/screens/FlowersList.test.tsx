@@ -1,4 +1,4 @@
-import { useNavigation } from "@react-navigation/native";
+import { useRouter } from "expo-router";
 import nock from "nock";
 
 import { FlowersListScreen } from "./FlowersList.screen";
@@ -6,18 +6,18 @@ import { flowrspotApiUrl } from "../../../constants/flowrspot";
 import { testFlowerDto1, testFlowerDto2, testFlowerApiResponse } from "../../../testing/fixtures";
 import { fireEvent, render, screen, testQueryClient } from "../../../testing/utils";
 
-jest.mock("@react-navigation/native", () => ({
-  ...jest.requireActual("@react-navigation/native"),
-  useNavigation: jest.fn().mockReturnValue({}),
+jest.mock("expo-router", () => ({
+  ...jest.requireActual("expo-router"),
+  useRouter: jest.fn().mockReturnValue({}),
 }));
 
 describe("<FlowersListScreen />", () => {
-  const mockNavigation = { navigate: jest.fn() } as const;
+  const mockRouter = { push: jest.fn() } as const;
 
   const scope = nock(flowrspotApiUrl).get("/v1/flowers");
 
   beforeEach(() => {
-    (useNavigation as jest.Mock).mockReturnValue(mockNavigation);
+    (useRouter as jest.Mock).mockReturnValue(mockRouter);
   });
 
   afterEach(() => {
@@ -54,6 +54,6 @@ describe("<FlowersListScreen />", () => {
 
     fireEvent.press(await screen.findByRole("button", { name: "Add new Flower" }));
 
-    expect(mockNavigation.navigate).toHaveBeenCalledWith("CreateFlower");
+    expect(mockRouter.push).toHaveBeenCalledWith("/flower-list/create");
   });
 });
