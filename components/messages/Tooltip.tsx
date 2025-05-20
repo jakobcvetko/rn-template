@@ -1,5 +1,3 @@
-// TODO: improve the tooltip component!
-
 import React, { PropsWithChildren, useEffect, useMemo, useRef, useState } from "react";
 import {
   GestureResponderEvent,
@@ -18,19 +16,7 @@ const MAX_WIDTH = 232;
 
 interface TooltipProps extends PropsWithChildren {
   text: string;
-  position?:
-    | "top-left"
-    | "top-center"
-    | "top-right"
-    | "bottom-left"
-    | "bottom-center"
-    | "bottom-right"
-    | "left-top"
-    | "left-center"
-    | "left-bottom"
-    | "right-top"
-    | "right-center"
-    | "right-bottom";
+  position?: "left" | "top" | "right" | "bottom";
   isOpen?: boolean;
   onTouch?: (value: boolean) => void;
 }
@@ -44,19 +30,31 @@ interface Size {
   height: number;
 }
 
-const Tooltip = ({ text, position = "top-center", isOpen, onTouch, children }: TooltipProps) => {
+interface TriggerLayout {
+  width: number;
+  height: number;
+  x: number;
+  y: number;
+}
+
+const DEFAULT_PADDING = 32;
+
+const Tooltip = ({ text, position = "bottom", isOpen, onTouch, children }: TooltipProps) => {
   const triggerRef = useRef<TouchableOpacity>(null);
 
   const dimensions = useWindowDimensions();
 
+  const [max_width, setMaxWidth] = useState(MAX_WIDTH);
   const [showTooltip, setShowTooltip] = useState(false);
   const [contentSize, setContentSize] = useState<Size>({
     width: 0,
     height: 0,
   });
-  const [triggerSize, setTriggerSize] = useState<Size>({
+  const [triggerSize, setTriggerSize] = useState<TriggerLayout>({
     width: 0,
     height: 0,
+    x: 0,
+    y: 0,
   });
   const [pressPosition, setPressPosition] = useState<Position>({
     x: 0,
@@ -69,76 +67,37 @@ const Tooltip = ({ text, position = "top-center", isOpen, onTouch, children }: T
   const onTriggerTouch = (value: boolean) => {
     const fn = isOpen === undefined ? setShowTooltip : onTouch;
     fn && fn(value);
-    !value && setPressPosition({ x: 0, y: 0 });
   };
 
   useEffect(() => {
     if (!isOpen || isPositionSet) return;
 
     // Default to trigger position
-    triggerRef.current?.measure((_x, _y, _width, _height, px, py) => setPressPosition({ x: px, y: py }));
+    triggerRef.current?.measure((_x, _y, _width, _height, px, py) => {
+      setPressPosition({ x: px, y: py });
+    });
   }, [isOpen, isPositionSet]);
 
   const tooltipPosition: Position = useMemo(() => {
-    if (position === "top-right") {
+    if (position === "top") {
       return {
-        x: pressPosition.x - contentSize.width / 1.75,
-        y: pressPosition.y - triggerSize.height * 4 + 16,
+        x: pressPosition.x,
+        y: pressPosition.y + 4,
       };
-    } else if (position === "top-center") {
+    } else if (position === "bottom") {
       return {
-        x: pressPosition.x - contentSize.width / 2 + triggerSize.width / 2,
-        y: pressPosition.y - triggerSize.height * 4 + 16,
+        x: pressPosition.x,
+        y: pressPosition.y + triggerSize.height + 12,
       };
-    } else if (position === "top-left") {
-      return {
-        x: pressPosition.x - contentSize.width / 2.5 + triggerSize.width,
-        y: pressPosition.y - triggerSize.height * 4 + 16,
-      };
-    } else if (position === "left-top") {
-      return {
-        x: pressPosition.x - contentSize.width - 16,
-        y: pressPosition.y - 7,
-      };
-    } else if (position === "left-center") {
-      return {
-        x: pressPosition.x - contentSize.width - 16,
-        y: pressPosition.y - 16,
-      };
-    } else if (position === "left-bottom") {
-      return {
-        x: pressPosition.x - contentSize.width - 16,
-        y: pressPosition.y - contentSize.height / 2,
-      };
-    } else if (position === "right-top") {
-      return {
-        x: pressPosition.x + triggerSize.width,
-        y: pressPosition.y - 8,
-      };
-    } else if (position === "right-center") {
+    } else if (position === "right") {
       return {
         x: pressPosition.x + triggerSize.width + 16,
-        y: pressPosition.y - contentSize.height / 2 + triggerSize.height / 2,
+        y: pressPosition.y - (contentSize.height > 40 ? contentSize.height / 2 : 9),
       };
-    } else if (position === "right-bottom") {
+    } else if (position === "left") {
       return {
-        x: pressPosition.x + triggerSize.width + 16,
-        y: pressPosition.y - contentSize.height / 2,
-      };
-    } else if (position === "bottom-right") {
-      return {
-        x: pressPosition.x - contentSize.width / 1.75,
-        y: pressPosition.y + triggerSize.height + 16,
-      };
-    } else if (position === "bottom-center") {
-      return {
-        x: pressPosition.x - contentSize.width / 2 + triggerSize.width / 2,
-        y: pressPosition.y + triggerSize.height + 16,
-      };
-    } else if (position === "bottom-left") {
-      return {
-        x: pressPosition.x - contentSize.width / 2.5 + triggerSize.width,
-        y: pressPosition.y + triggerSize.height + 16,
+        x: pressPosition.x - contentSize.width - 13,
+        y: pressPosition.y - (contentSize.height > 40 ? contentSize.height / 2 : 9),
       };
     }
     return {
@@ -147,89 +106,99 @@ const Tooltip = ({ text, position = "top-center", isOpen, onTouch, children }: T
     };
   }, [position, dimensions, triggerSize, pressPosition, contentSize]);
 
-  const getArrowStyle = () => {
-    if (position === "top-left") {
+  const arrowStyle = useMemo(() => {
+    if (position === "left") {
       return {
-        transform: [{ translateY: -contentSize.height + 15 }, { rotate: "45deg" }],
-        bottom: -contentSize.height + 10,
-        left: contentSize.width / 5,
+        transform: [{ rotate: "45deg" }],
+        top: pressPosition.y + 6,
+        left: triggerSize.x - 22,
       };
-    } else if (position === "top-center") {
+    } else if (position === "top") {
       return {
-        transform: [{ translateY: -contentSize.height + 15 }, { rotate: "45deg" }],
-        bottom: -contentSize.height + 10,
-        left: contentSize.width / 2,
+        transform: [{ rotate: "45deg" }],
+        left: triggerSize.x + triggerSize.width / 2 - 6.5,
+        top: pressPosition.y + contentSize.height - 2.5,
       };
-    } else if (position === "top-right") {
+    } else if (position === "right") {
       return {
-        transform: [{ translateY: -contentSize.height + 15 }, { rotate: "45deg" }],
-        bottom: -contentSize.height + 10,
-        left: contentSize.width / 1.4,
+        transform: [{ rotate: "45deg" }],
+        left: triggerSize.x + triggerSize.width + 12,
+        top: pressPosition.y + 6,
       };
-    } else if (position === "left-top") {
+    } else if (position === "bottom") {
       return {
-        transform: [{ translateX: -9 }, { rotate: "45deg" }],
-        top: contentSize.height / 5,
-        right: -12,
-      };
-    } else if (position === "left-center") {
-      return {
-        transform: [{ translateX: -9 }, { rotate: "45deg" }],
-        top: contentSize.height / 2 - 6,
-        right: -12,
-      };
-    } else if (position === "left-bottom") {
-      return {
-        transform: [{ translateX: -9 }, { rotate: "45deg" }],
-        top: contentSize.height / 1.5 - 6,
-        right: -12,
-      };
-    } else if (position === "right-top") {
-      return {
-        transform: [{ translateX: -9 }, { rotate: "45deg" }],
-        bottom: contentSize.height / 1.75,
-        left: 6,
-      };
-    } else if (position === "right-center") {
-      return {
-        transform: [{ translateX: -9 }, { rotate: "45deg" }],
-        bottom: contentSize.height / 2.5,
-        left: 6,
-      };
-    } else if (position === "right-bottom") {
-      return {
-        transform: [{ translateX: -9 }, { rotate: "45deg" }],
-        bottom: contentSize.height / 4,
-        left: 6,
-      };
-    } else if (position === "bottom-left") {
-      return {
-        transform: [{ translateY: -contentSize.height + 15 }, { rotate: "45deg" }],
-        top: contentSize.height - 20,
-        left: contentSize.width / 5 - 6,
-      };
-    } else if (position === "bottom-center") {
-      return {
-        transform: [{ translateY: -contentSize.height + 15 }, { rotate: "45deg" }],
-        top: contentSize.height - 20,
-        left: contentSize.width / 2 - 6,
-      };
-    } else if (position === "bottom-right") {
-      return {
-        transform: [{ translateY: -contentSize.height + 15 }, { rotate: "45deg" }],
-        top: contentSize.height - 20,
-        left: contentSize.width / 1.25 - 6,
+        transform: [{ rotate: "45deg" }],
+        left: triggerSize.x + triggerSize.width / 2 - 6.5,
+        top: pressPosition.y + contentSize.height - 9.5,
       };
     }
     return {};
-  };
+  }, [position, pressPosition, triggerSize]);
 
   const handleShowInfoClick = (evt: GestureResponderEvent) => {
     onTriggerTouch(true);
-    setPressPosition({
-      x: evt.nativeEvent.pageX - evt.nativeEvent.locationX,
-      y: evt.nativeEvent.pageY - evt.nativeEvent.locationY,
-    });
+
+    let maxWidthTooltip = 0;
+
+    if (position === "right") {
+      maxWidthTooltip = dimensions.width - 16 - triggerSize.width - 5;
+      setPressPosition({
+        x: triggerSize.x,
+        y: evt.nativeEvent.pageY - evt.nativeEvent.locationY,
+      });
+    } else if (position === "left") {
+      maxWidthTooltip = dimensions.width - 16 - triggerSize.width - 5;
+      setPressPosition({
+        x: triggerSize.x,
+        y: evt.nativeEvent.pageY - evt.nativeEvent.locationY,
+      });
+    } else if (position === "bottom") {
+      maxWidthTooltip = dimensions.width - DEFAULT_PADDING;
+
+      if (
+        contentSize.width + triggerSize.x - DEFAULT_PADDING > dimensions.width ||
+        triggerSize.x <= dimensions.width / 3
+      ) {
+        // Out of bounds OR trigger is around the center of the screen
+        setPressPosition({
+          x:
+            triggerSize.x <= dimensions.width / 3 &&
+            contentSize.width + triggerSize.x - DEFAULT_PADDING < dimensions.width
+              ? triggerSize.x
+              : (dimensions.width - contentSize.width) / 2,
+          y: evt.nativeEvent.pageY - evt.nativeEvent.locationY,
+        });
+      } else {
+        setPressPosition({
+          x: triggerSize.x < dimensions.width / 2 ? triggerSize.x : dimensions.width - contentSize.width - 12,
+          y: evt.nativeEvent.pageY - evt.nativeEvent.locationY,
+        });
+      }
+    } else if (position === "top") {
+      maxWidthTooltip = dimensions.width - DEFAULT_PADDING;
+
+      if (
+        contentSize.width + triggerSize.x - DEFAULT_PADDING > dimensions.width ||
+        triggerSize.x <= dimensions.width / 3
+      ) {
+        // Out of bounds OR trigger is around the center of the screen
+        setPressPosition({
+          x:
+            triggerSize.x <= dimensions.width / 3 &&
+            contentSize.width + triggerSize.x - DEFAULT_PADDING < dimensions.width
+              ? triggerSize.x
+              : (dimensions.width - contentSize.width) / 2,
+          y: evt.nativeEvent.pageY - evt.nativeEvent.locationY - contentSize.height - 18,
+        });
+      } else {
+        setPressPosition({
+          x: triggerSize.x < dimensions.width / 2 ? triggerSize.x : dimensions.width - contentSize.width - 12,
+          y: evt.nativeEvent.pageY - evt.nativeEvent.locationY - contentSize.height - 18,
+        });
+      }
+    }
+
+    setMaxWidth(maxWidthTooltip);
   };
 
   const handleContentLayout = (evt: LayoutChangeEvent) => {
@@ -240,49 +209,47 @@ const Tooltip = ({ text, position = "top-center", isOpen, onTouch, children }: T
     setTriggerSize(evt.nativeEvent.layout);
   };
 
-  const arrowStyle = getArrowStyle();
-
   return (
-    <>
-      <TouchableOpacity
-        accessibilityRole={"tooltip" as AccessibilityRole}
-        onPress={handleShowInfoClick}
-        onLayout={handleTriggerLayout}
-        ref={triggerRef}
-      >
-        {children}
-      </TouchableOpacity>
+    <TouchableOpacity
+      accessibilityRole={"tooltip" as AccessibilityRole}
+      onPress={handleShowInfoClick}
+      onLayout={handleTriggerLayout}
+      ref={triggerRef}
+    >
+      {children}
+
       <Modal
         style={{ position: "relative" }}
         transparent
         visible={shouldShowToolTip}
-        animationType="fade"
         onRequestClose={() => onTriggerTouch(false)}
       >
         <Pressable width="100%" height="100%" onPress={() => onTriggerTouch(false)} />
+
+        <Box
+          backgroundColor="interactive-secondary-idle"
+          height={13}
+          width={13}
+          position="absolute"
+          style={arrowStyle}
+        />
+
         <Box
           flexDirection="row"
           position="absolute"
           alignItems="center"
-          maxWidth={MAX_WIDTH}
+          maxWidth={max_width}
           onLayout={handleContentLayout}
           style={{ left: tooltipPosition.x, top: tooltipPosition.y }}
         >
           <Box paddingHorizontal="3" paddingVertical="2" borderRadius="sm" backgroundColor="interactive-secondary-idle">
-            <Text variant="body-4-prominent-1" color="text-inverted-tertiary">
+            <Text variant="body-4-prominent-1" color="text-inverted-tertiary" style={{ flex: 1, flexWrap: "wrap" }}>
               {text}
             </Text>
           </Box>
-          <Box
-            backgroundColor="interactive-secondary-idle"
-            height={13}
-            width={13}
-            position="absolute"
-            style={arrowStyle}
-          />
         </Box>
       </Modal>
-    </>
+    </TouchableOpacity>
   );
 };
 

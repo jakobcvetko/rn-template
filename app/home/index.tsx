@@ -5,6 +5,7 @@ import React, { useEffect } from "react";
 import Box from "../../components/Box";
 import Image from "../../components/Image";
 import Button from "../../components/buttons/Button";
+import Tooltip from "../../components/messages/Tooltip";
 import TopNav from "../../components/navigation/TopNav";
 import Text from "../../components/text/Text";
 import Counter from "../../modules/auth/components/Counter";
@@ -33,6 +34,13 @@ const Home = () => {
       <Box flexDirection="row" marginVertical="4" gap="4">
         <Button label="Go to Flowers List" onPress={() => router.push("/flower-list")} variant="secondary" />
         <Button label="Tab navigation" onPress={() => router.push("(tabs)")} variant="outlined" />
+      </Box>
+      <Box mt="12" justifyContent="flex-start" alignItems="flex-start" width="100%" px="6">
+        <Tooltip position="top" text="Lorem ipsum text, this is our custom tooltip.">
+          <Box justifyContent="center" alignItems="center">
+            <Text>Tooltip example</Text>
+          </Box>
+        </Tooltip>
       </Box>
     </Box>
   );
