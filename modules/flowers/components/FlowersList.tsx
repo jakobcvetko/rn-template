@@ -1,13 +1,14 @@
 import { useCallback } from "react";
 import { FlatList } from "react-native";
 
-import Box from "../../../components/Box";
-import Text from "../../../components/text/Text";
-import { type Flower, useFlowersList } from "../../../data/flowers";
-import { FlowerListItem } from "../components/FlowerListItem";
-import { FlowersListFooter } from "../components/FlowersListFooter";
+import { FlowerListItem } from "./FlowerListItem";
+import { FlowersListFooter } from "./FlowersListFooter";
 
-export const FlowersListScreen = () => {
+import Box from "@/components/Box";
+import Text from "@/components/text/Text";
+import { type Flower, useFlowersList } from "@/data/flowers";
+
+export const FlowersList = () => {
   const { data, isLoading, error } = useFlowersList();
 
   const flowerKeyExtractor = useCallback((item: Flower) => item.id?.toString(), []);

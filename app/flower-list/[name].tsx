@@ -3,11 +3,11 @@ import { useLocalSearchParams, useNavigation } from "expo-router";
 import { useEffect } from "react";
 import { Text } from "react-native";
 
-import Box from "../../components/Box";
-import TopNav from "../../components/navigation/TopNav";
+import Box from "@/components/Box";
+import TopNav from "@/components/navigation/TopNav";
 
 const FlowerDetails = () => {
-  const { name } = useLocalSearchParams();
+  const { name } = useLocalSearchParams<{ name: string }>();
 
   const navigation = useNavigation();
 

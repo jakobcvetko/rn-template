@@ -2,17 +2,18 @@ import { useTheme } from "@shopify/restyle";
 import React, { type ReactElement, type ReactNode, cloneElement, useCallback, useState } from "react";
 import { ActivityIndicator, type TextProps, type ViewStyle } from "react-native";
 
-import { type ButtonSize, type ButtonVariant, type ButtonWidth, type LoaderPosition } from "./../../types";
-import { type Theme, type ThemeColor } from "./../../utils/theme/restyleTheme";
 import Box from "../Box";
 import Pressable from "../Pressable";
 import Text from "../text/Text";
+
+import { type ButtonSize, type ButtonVariant, type ButtonWidth, type LoaderPosition } from "@/types";
+import { type Theme, type ThemeColor } from "@/utils/theme/restyleTheme";
 
 const BORDER_WIDTH = 1;
 
 export interface ButtonProps {
   label: string;
-  onPress: () => void;
+  onPress?: () => void;
   variant?: ButtonVariant;
   width?: ButtonWidth;
   size?: ButtonSize;

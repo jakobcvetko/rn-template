@@ -1,16 +1,15 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { type NavigationProp, useNavigation } from "@react-navigation/native";
+import { useRouter } from "expo-router";
 import { Controller, useForm } from "react-hook-form";
 import { Alert } from "react-native";
 
-import Box from "../../../components/Box";
-import Button from "../../../components/buttons/Button";
-import Input from "../../../components/input/Input";
-import { type CreateFlowerValues, createFlowerModel } from "../../../data/flowers";
-import type { StackParamList } from "../../../navigation/types";
+import Box from "@/components/Box";
+import Button from "@/components/buttons/Button";
+import Input from "@/components/input/Input";
+import { type CreateFlowerValues, createFlowerModel } from "@/data/flowers";
 
-export const CreateFlowerScreen = () => {
-  const navigation = useNavigation<NavigationProp<StackParamList>>();
+const CreateFlowerForm = () => {
+  const router = useRouter();
   const { control, handleSubmit } = useForm<CreateFlowerValues>({
     resolver: zodResolver(createFlowerModel),
     mode: "onChange",
@@ -21,7 +20,7 @@ export const CreateFlowerScreen = () => {
     Alert.alert(
       "Submit would succeed!",
       "But we don't have that implemented yet... Confirm to go back to flowers list screen.",
-      [{ text: "Back to flowers list", onPress: () => navigation.navigate("FlowersList") }],
+      [{ text: "Back to flowers list", onPress: () => router.back() }],
     );
   };
 
@@ -73,3 +72,5 @@ export const CreateFlowerScreen = () => {
     </Box>
   );
 };
+
+export default CreateFlowerForm;

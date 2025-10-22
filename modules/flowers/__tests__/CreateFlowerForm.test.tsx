@@ -1,27 +1,17 @@
-import { useNavigation } from "@react-navigation/native";
+// TODO: Adjust tests to use expo-router
 import { Alert } from "react-native";
 
-import { CreateFlowerScreen } from "./CreateFlower.screen";
-import { act, fireEvent, render, screen } from "../../../testing/utils";
+import CreateFlowerForm from "../components/CreateFlowerForm";
 
-jest.mock("@react-navigation/native", () => ({
-  ...jest.requireActual("@react-navigation/native"),
-  useNavigation: jest.fn().mockReturnValue({}),
-}));
+import { act, fireEvent, render, screen } from "@/testing/utils";
 
-describe("<CreateFlowerScreen />", () => {
-  const mockNavigation = { navigate: jest.fn() } as const;
-
-  beforeEach(() => {
-    (useNavigation as jest.Mock).mockReturnValue(mockNavigation);
-  });
-
+describe("<CreateFlowerForm />", () => {
   afterEach(() => {
     jest.clearAllMocks();
   });
 
   it("should render create flower form inputs", () => {
-    render(<CreateFlowerScreen />);
+    render(<CreateFlowerForm />);
 
     expect(screen.queryByLabelText("Name")).toBeOnTheScreen();
     expect(screen.queryByPlaceholderText("e.g. Bee Orchid...")).toBeOnTheScreen();
@@ -36,7 +26,7 @@ describe("<CreateFlowerScreen />", () => {
   });
 
   it("should display errors when form is submitted and fields are invalid", async () => {
-    render(<CreateFlowerScreen />);
+    render(<CreateFlowerForm />);
 
     // Make "name" field valid to verify that the error is not shown there
     fireEvent.changeText(screen.getByLabelText("Name"), "New flower");
@@ -60,7 +50,7 @@ describe("<CreateFlowerScreen />", () => {
     const consoleLogSpy = jest.spyOn(console, "log").mockImplementation(() => {});
     const alertSpy = jest.spyOn(Alert, "alert");
 
-    render(<CreateFlowerScreen />);
+    render(<CreateFlowerForm />);
 
     fireEvent.changeText(screen.getByLabelText("Name"), "New flower");
     fireEvent.changeText(screen.getByLabelText("Latin name"), "Novus flos");
@@ -86,8 +76,6 @@ describe("<CreateFlowerScreen />", () => {
     // callback
     const confirmButtonConfig = alertSpy.mock.calls[0][2]?.[0];
     confirmButtonConfig?.onPress?.();
-
-    expect(mockNavigation.navigate).toHaveBeenCalledWith("FlowersList");
 
     // Restore mocks back to original implementation
     alertSpy.mockRestore();

@@ -1,17 +1,16 @@
 import { type NativeStackHeaderProps } from "@react-navigation/native-stack";
-import { useNavigation, useRouter } from "expo-router";
+import { Link, useNavigation } from "expo-router";
 import React, { useEffect } from "react";
 
-import Box from "../../components/Box";
-import Image from "../../components/Image";
-import Button from "../../components/buttons/Button";
-import Tooltip from "../../components/messages/Tooltip";
-import TopNav from "../../components/navigation/TopNav";
-import Text from "../../components/text/Text";
-import Counter from "../../modules/auth/components/Counter";
+import Box from "@/components/Box";
+import Image from "@/components/Image"; 
+import Button from "@/components/buttons/Button";
+import Tooltip from "@/components/messages/Tooltip";
+import TopNav from "@/components/navigation/TopNav";
+import Text from "@/components/text/Text";
+import Counter from "@/modules/auth/components/Counter";
 
 const Home = () => {
-  const router = useRouter();
   const apiUrl = process.env.EXPO_PUBLIC_API_URL;
 
   const navigation = useNavigation();
@@ -32,8 +31,12 @@ const Home = () => {
       </Box>
       <Counter />
       <Box flexDirection="row" marginVertical="4" gap="4">
-        <Button label="Go to Flowers List" onPress={() => router.push("/flower-list")} variant="secondary" />
-        <Button label="Tab navigation" onPress={() => router.push("(tabs)")} variant="outlined" />
+        <Link href="/flower-list" asChild>
+          <Button label="Go to Flowers List" variant="secondary" />
+        </Link>
+        <Link href="/(tabs)" asChild>
+          <Button label="Tab navigation" variant="outlined" />
+        </Link>
       </Box>
       <Box mt="12" justifyContent="flex-start" alignItems="flex-start" width="100%" px="6">
         <Tooltip position="top" text="Lorem ipsum text, this is our custom tooltip.">

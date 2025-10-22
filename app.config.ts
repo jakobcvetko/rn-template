@@ -32,6 +32,8 @@ const config: ExpoConfig = {
   },
   experiments: {
     tsconfigPaths: true,
+    reactCompiler: true,
+    typedRoutes: true,
   },
   plugins: [
     "expo-font",
