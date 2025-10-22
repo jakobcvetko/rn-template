@@ -2,7 +2,7 @@ import React from "react";
 import { Platform } from "react-native";
 import { showToastable, hideToastable } from "react-native-toastable";
 
-import ToastContent, { ToastContentProps } from "../components/messages/ToastContent";
+import ToastContent, { type ToastContentProps } from "../components/messages/ToastContent";
 
 export const showToast = ({
   primaryActionLabel,

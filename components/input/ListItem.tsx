@@ -1,8 +1,8 @@
-import { BoxProps, useTheme } from "@shopify/restyle";
-import React, { ReactNode, useCallback, useState } from "react";
+import { type BoxProps, useTheme } from "@shopify/restyle";
+import React, { type ReactNode, useCallback, useState } from "react";
 
-import { ListItemVariant } from "../../types";
-import { Theme, ThemeColor } from "../../utils/theme/restyleTheme";
+import { type ListItemVariant } from "../../types";
+import { type Theme, type ThemeColor } from "../../utils/theme/restyleTheme";
 import Box from "../Box";
 import Pressable from "../Pressable";
 import Checkbox from "../buttons/Checkbox";

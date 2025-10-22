@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import axiosInstance from "../../../utils/axios";
 import { queryKeys } from "../../../utils/queryKeys";
-import { GithubRepo } from "../types/github";
+import { type GithubRepo } from "../types/github";
 
 const fetchRepo = async (repoName: string) => {
   const { data } = await axiosInstance.get<GithubRepo>(`/repos/${repoName}`);

@@ -7,9 +7,9 @@ import { FlatList } from "react-native";
 
 import Input from "./Input";
 import ListItem from "./ListItem";
-import { InputVariant, SelectType } from "../../types";
+import { type InputVariant, type SelectType } from "../../types";
 import { getInputInputColor } from "../../utils/inputs";
-import { Theme, ThemeColor } from "../../utils/theme/restyleTheme";
+import { type Theme, type ThemeColor } from "../../utils/theme/restyleTheme";
 import Box from "../Box";
 import Pressable from "../Pressable";
 import Drawer from "../modals/Drawer";

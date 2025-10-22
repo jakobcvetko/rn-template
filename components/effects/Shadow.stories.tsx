@@ -1,7 +1,7 @@
 import { useTheme } from "@shopify/restyle";
 
-import { ShadowIntensity, ShadowIntensityEnum } from "../../types";
-import { Theme } from "../../utils/theme/restyleTheme";
+import { type ShadowIntensity, ShadowIntensityEnum } from "../../types";
+import { type Theme } from "../../utils/theme/restyleTheme";
 import Box from "../Box";
 
 const meta = {

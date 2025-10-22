@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import { clamp, runOnJS, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 
-import { Theme } from "../../utils/theme/restyleTheme";
+import { type Theme } from "../../utils/theme/restyleTheme";
 import Box, { AnimatedBox } from "../Box";
 import Text from "../text/Text";
 

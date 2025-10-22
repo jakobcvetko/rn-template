@@ -1,11 +1,11 @@
-import { ComponentRef, PropsWithChildren, useEffect, useMemo, useRef, useState } from "react";
+import { type ComponentRef, type PropsWithChildren, useEffect, useMemo, useRef, useState } from "react";
 import {
-  GestureResponderEvent,
-  LayoutChangeEvent,
+  type GestureResponderEvent,
+  type LayoutChangeEvent,
   TouchableOpacity,
   useWindowDimensions,
   Modal,
-  AccessibilityRole,
+  type AccessibilityRole,
 } from "react-native";
 
 import Box from "../Box";

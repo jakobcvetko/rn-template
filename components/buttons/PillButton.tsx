@@ -2,8 +2,8 @@ import { useTheme } from "@shopify/restyle";
 import CloseIcon from "assets/icons/CloseIcon";
 import React, { useCallback, useState } from "react";
 
-import { PillButtonVariant } from "../../types";
-import { Theme, ThemeColor } from "../../utils/theme/restyleTheme";
+import { type PillButtonVariant } from "../../types";
+import { type Theme, type ThemeColor } from "../../utils/theme/restyleTheme";
 import Box from "../Box";
 import Pressable from "../Pressable";
 import Text from "../text/Text";

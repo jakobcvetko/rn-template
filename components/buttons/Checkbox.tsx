@@ -4,7 +4,7 @@ import IndeterminateIcon from "assets/icons/IndeterminateIcon";
 import React, { useCallback, useState } from "react";
 import { Pressable as BasePressable } from "react-native";
 
-import { Theme, ThemeColor } from "../../utils/theme/restyleTheme";
+import { type Theme, type ThemeColor } from "../../utils/theme/restyleTheme";
 import Box from "../Box";
 
 export interface CheckboxProps {

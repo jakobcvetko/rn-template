@@ -1,8 +1,8 @@
 import { useTheme } from "@shopify/restyle";
 import { StyleSheet } from "react-native";
 
-import { BlurIntensity, BlurIntensityEnum } from "../../types";
-import { Theme } from "../../utils/theme/restyleTheme";
+import { type BlurIntensity, BlurIntensityEnum } from "../../types";
+import { type Theme } from "../../utils/theme/restyleTheme";
 import Box, { BlurredBox } from "../Box";
 import Text from "../text/Text";
 

@@ -1,5 +1,5 @@
 import { ThemeProvider } from "@shopify/restyle";
-import { PropsWithChildren } from "react";
+import { type PropsWithChildren } from "react";
 
 import theme from "../theme/restyleTheme";
 

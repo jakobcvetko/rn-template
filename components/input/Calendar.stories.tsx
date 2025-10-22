@@ -4,7 +4,7 @@ import React, { useState } from "react";
 
 import CalendarComponent from "./Calendar";
 import Input from "./Input";
-import { Theme } from "../../utils/theme/restyleTheme";
+import { type Theme } from "../../utils/theme/restyleTheme";
 import Box from "../Box";
 import DrawerComponent from "../modals/Drawer";
 

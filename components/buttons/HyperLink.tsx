@@ -1,7 +1,7 @@
-import { ReactNode, useCallback, useState } from "react";
+import { type ReactNode, useCallback, useState } from "react";
 import { Linking } from "react-native";
 
-import { ThemeColor } from "../../utils/theme/restyleTheme";
+import { type ThemeColor } from "../../utils/theme/restyleTheme";
 import Text from "../text/Text";
 
 interface HyperLinkProps {

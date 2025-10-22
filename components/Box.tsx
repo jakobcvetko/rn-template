@@ -1,7 +1,7 @@
 import { createBox } from "@shopify/restyle";
-import { BlurView, BlurViewProps } from "expo-blur";
+import { BlurView, type BlurViewProps } from "expo-blur";
 import Animated from "react-native-reanimated";
-import { Theme } from "utils/theme/restyleTheme";
+import { type Theme } from "utils/theme/restyleTheme";
 
 const Box = createBox<Theme>();
 

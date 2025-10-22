@@ -2,10 +2,10 @@ import { useTheme } from "@shopify/restyle";
 import InfoIcon from "assets/icons/InfoIcon";
 import { useState } from "react";
 
-import ToggleButtonComponent, { ToggleButtonProps } from "./ToggleButton";
-import { LoaderPositionEnum, LoaderPosition, ButtonWidth, ButtonWidthEnum } from "../../types";
+import ToggleButtonComponent, { type ToggleButtonProps } from "./ToggleButton";
+import { LoaderPositionEnum, type LoaderPosition, type ButtonWidth, ButtonWidthEnum } from "../../types";
 import { withPadding } from "../../utils/storybook";
-import { Theme } from "../../utils/theme/restyleTheme";
+import { type Theme } from "../../utils/theme/restyleTheme";
 import Box from "../Box";
 
 const meta = {

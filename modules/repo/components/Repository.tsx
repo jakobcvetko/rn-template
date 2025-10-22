@@ -2,7 +2,7 @@ import React from "react";
 
 import Box from "../../../components/Box";
 import Text from "../../../components/text/Text";
-import { GithubRepo } from "../types/github";
+import { type GithubRepo } from "../types/github";
 
 const Repository = ({ data }: { data?: GithubRepo }) => {
   return (

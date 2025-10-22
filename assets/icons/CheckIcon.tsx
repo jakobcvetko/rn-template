@@ -1,5 +1,5 @@
 import * as React from "react";
-import Svg, { SvgProps, Path } from "react-native-svg";
+import Svg, { type SvgProps, Path } from "react-native-svg";
 
 const CheckIcon = (props: SvgProps) => (
   <Svg width={16} height={13} viewBox="0 0 12 9" fill="none" {...props}>

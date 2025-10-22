@@ -1,9 +1,9 @@
 import { useTheme } from "@shopify/restyle";
 import InfoIcon from "assets/icons/InfoIcon";
 
-import FABComponent, { FABProps } from "./FAB";
-import { FABVariant, FABVariantEnum } from "../../types";
-import { Theme } from "../../utils/theme/restyleTheme";
+import FABComponent, { type FABProps } from "./FAB";
+import { type FABVariant, FABVariantEnum } from "../../types";
+import { type Theme } from "../../utils/theme/restyleTheme";
 import Box from "../Box";
 
 const meta = {

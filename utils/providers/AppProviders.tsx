@@ -1,5 +1,5 @@
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
-import React, { FC, PropsWithChildren } from "react";
+import React, { type FC, type PropsWithChildren } from "react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import GestureHandlerProvider from "./GestureHandlerProvider";

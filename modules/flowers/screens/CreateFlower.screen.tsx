@@ -6,7 +6,7 @@ import { Alert } from "react-native";
 import Box from "../../../components/Box";
 import Button from "../../../components/buttons/Button";
 import Input from "../../../components/input/Input";
-import { CreateFlowerValues, createFlowerModel } from "../../../data/flowers";
+import { type CreateFlowerValues, createFlowerModel } from "../../../data/flowers";
 import type { StackParamList } from "../../../navigation/types";
 
 export const CreateFlowerScreen = () => {

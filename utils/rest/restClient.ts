@@ -1,5 +1,5 @@
 import axios, { type AxiosInstance, type AxiosRequestConfig, type AxiosResponse } from "axios";
-import { ZodType } from "zod";
+import { type ZodType } from "zod";
 
 interface RequestInfo<Res> {
   resSchema: Res;

@@ -1,10 +1,10 @@
 import { useTheme } from "@shopify/restyle";
 import { useState } from "react";
 
-import SelectComponent, { SelectProps } from "./Select";
-import { InputVariant, InputVariantEnum, SelectType, SelectTypeEnum } from "../../types";
+import SelectComponent, { type SelectProps } from "./Select";
+import { type InputVariant, InputVariantEnum, type SelectType, SelectTypeEnum } from "../../types";
 import { withPadding } from "../../utils/storybook";
-import { Theme } from "../../utils/theme/restyleTheme";
+import { type Theme } from "../../utils/theme/restyleTheme";
 import Box from "../Box";
 
 const meta = {

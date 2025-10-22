@@ -1,4 +1,4 @@
-import { NavigationProp } from "@react-navigation/core";
+import { type NavigationProp } from "@react-navigation/core";
 import React from "react";
 import { ScrollView } from "react-native";
 
@@ -6,7 +6,7 @@ import Box from "../../../components/Box";
 import Image from "../../../components/Image";
 import Button from "../../../components/buttons/Button";
 import Text from "../../../components/text/Text";
-import { StackParamList } from "../../../navigation/types";
+import { type StackParamList } from "../../../navigation/types";
 import Counter from "../components/Counter";
 
 interface HomeScreenProps {

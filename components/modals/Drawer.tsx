@@ -1,9 +1,14 @@
-import { BottomSheetBackdrop, BottomSheetModal, BottomSheetView, BottomSheetModalProps } from "@gorhom/bottom-sheet";
+import {
+  BottomSheetBackdrop,
+  BottomSheetModal,
+  BottomSheetView,
+  type BottomSheetModalProps,
+} from "@gorhom/bottom-sheet";
 import { useTheme } from "@shopify/restyle";
 import React, { useEffect, useMemo, useRef } from "react";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { Theme } from "../../utils/theme/restyleTheme";
+import { type Theme } from "../../utils/theme/restyleTheme";
 import Box from "../Box";
 import TextButton from "../buttons/TextButton";
 import ListItem from "../input/ListItem";
@@ -23,7 +28,7 @@ const Drawer = ({
   onClose,
   children,
   primaryActionLabel,
-  secondaryActionLabel, 
+  secondaryActionLabel,
   onPrimaryActionPress,
   onSecondaryActionPress,
   stackBehavior = "push",

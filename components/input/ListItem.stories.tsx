@@ -2,7 +2,7 @@ import { useTheme } from "@shopify/restyle";
 import { FlatList } from "react-native";
 
 import ListItemComponent from "./ListItem";
-import { Theme } from "../../utils/theme/restyleTheme";
+import { type Theme } from "../../utils/theme/restyleTheme";
 import Box from "../Box";
 import TextButton from "../buttons/TextButton";
 import Text from "../text/Text";

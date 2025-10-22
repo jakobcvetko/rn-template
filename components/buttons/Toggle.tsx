@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { Pressable } from "react-native";
 import { useSharedValue, withTiming } from "react-native-reanimated";
 
-import { Theme, ThemeColor } from "../../utils/theme/restyleTheme";
+import { type Theme, type ThemeColor } from "../../utils/theme/restyleTheme";
 import { AnimatedBox } from "../Box";
 
 export interface ToggleProps {

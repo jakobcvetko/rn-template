@@ -1,5 +1,5 @@
-import PillButtonComponent, { PillButtonProps } from "./PillButton";
-import { PillButtonVariant, PillButtonVariantEnum } from "../../types";
+import PillButtonComponent, { type PillButtonProps } from "./PillButton";
+import { type PillButtonVariant, PillButtonVariantEnum } from "../../types";
 import { withPadding } from "../../utils/storybook";
 import Box from "../Box";
 

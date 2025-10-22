@@ -1,9 +1,9 @@
-import { NavigationProp } from "@react-navigation/core";
+import { type NavigationProp } from "@react-navigation/core";
 import React from "react";
 
 import Box from "../../../components/Box";
 import Button from "../../../components/buttons/Button";
-import { StackParamList } from "../../../navigation/types";
+import { type StackParamList } from "../../../navigation/types";
 
 interface LoginScreenProps {
   navigation: NavigationProp<StackParamList>;

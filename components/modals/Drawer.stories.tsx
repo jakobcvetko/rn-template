@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 
-import DrawerComponent, { DrawerProps } from "./Drawer";
+import DrawerComponent, { type DrawerProps } from "./Drawer";
 import { TextOnlyModalContent } from "./ModalContent";
-import { DrawerContentVariant, DrawerContentVariantEnum } from "../../types";
+import { type DrawerContentVariant, DrawerContentVariantEnum } from "../../types";
 import Box from "../Box";
 import Button from "../buttons/Button";
 

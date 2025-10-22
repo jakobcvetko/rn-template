@@ -1,8 +1,8 @@
 import { useTheme } from "@shopify/restyle";
 
-import { ToastContentProps } from "./ToastContent";
-import { ToastVariant, ToastVariantEnum } from "../../types";
-import { Theme } from "../../utils/theme/restyleTheme";
+import { type ToastContentProps } from "./ToastContent";
+import { type ToastVariant, ToastVariantEnum } from "../../types";
+import { type Theme } from "../../utils/theme/restyleTheme";
 import { showToast } from "../../utils/toast";
 import Box from "../Box";
 import Button from "../buttons/Button";

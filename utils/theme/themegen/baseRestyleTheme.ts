@@ -1,4 +1,4 @@
-import { BaseTheme } from "@shopify/restyle";
+import { type BaseTheme } from "@shopify/restyle";
 
 // write all your custom non-theme config here
 export const baseRestyleConfig: BaseTheme = {

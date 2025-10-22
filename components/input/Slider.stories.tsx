@@ -1,8 +1,8 @@
 import { useTheme } from "@shopify/restyle";
 
-import SliderComponent, { SliderProps } from "./Slider";
+import SliderComponent, { type SliderProps } from "./Slider";
 import { withPadding } from "../../utils/storybook";
-import { Theme } from "../../utils/theme/restyleTheme";
+import { type Theme } from "../../utils/theme/restyleTheme";
 import Box from "../Box";
 
 const meta = {

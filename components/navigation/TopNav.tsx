@@ -1,10 +1,9 @@
 import React from "react";
 
 import { CenterNavContent, SideNavContent } from "./TopNavContent";
-import { TopNavVariant } from "../../types";
+import { type TopNavVariant } from "../../types";
 
-import { IconButtonProps } from "@/components/buttons/IconButton";
-
+import { type IconButtonProps } from "@/components/buttons/IconButton";
 
 /* 
   Info: if you need access to the TopNav action event handlers, 

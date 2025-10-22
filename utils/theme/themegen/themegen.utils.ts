@@ -1,4 +1,4 @@
-import { Declaration } from "css";
+import { type Declaration } from "css";
 
 export namespace ThemegenUtils {
   const parseUnitToNumber = (str: string, unit: string) => {

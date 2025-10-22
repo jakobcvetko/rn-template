@@ -3,8 +3,8 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import SendIcon from "assets/icons/SendIcon";
 import React from "react";
 
-import TopNavComponent, { TopNavProps } from "./TopNav";
-import { TopNavVariant, TopNavVariantEnum } from "../../types";
+import TopNavComponent, { type TopNavProps } from "./TopNav";
+import { type TopNavVariant, TopNavVariantEnum } from "../../types";
 import Box from "../Box";
 import Text from "../text/Text";
 

@@ -3,7 +3,7 @@ import { Tabs } from "expo-router";
 import React from "react";
 
 import { TabBarIcon } from "../../components/navigation/TabBarIcon";
-import { Theme } from "../../utils/theme/restyleTheme";
+import { type Theme } from "../../utils/theme/restyleTheme";
 
 export default function TabLayout() {
   const theme = useTheme<Theme>();

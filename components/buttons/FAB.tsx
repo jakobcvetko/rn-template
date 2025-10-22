@@ -1,10 +1,10 @@
 import { useTheme } from "@shopify/restyle";
-import React, { ReactElement, cloneElement, useCallback, useState } from "react";
-import { PressableProps } from "react-native";
-import { SvgProps } from "react-native-svg";
+import React, { type ReactElement, cloneElement, useCallback, useState } from "react";
+import { type PressableProps } from "react-native";
+import { type SvgProps } from "react-native-svg";
 
-import { FABVariant } from "../../types";
-import { Theme, ThemeColor } from "../../utils/theme/restyleTheme";
+import { type FABVariant } from "../../types";
+import { type Theme, type ThemeColor } from "../../utils/theme/restyleTheme";
 import Box from "../Box";
 import Pressable from "../Pressable";
 

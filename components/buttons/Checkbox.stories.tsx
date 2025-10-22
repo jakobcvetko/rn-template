@@ -1,9 +1,9 @@
 import { useTheme } from "@shopify/restyle";
 import { useState } from "react";
 
-import CheckboxComponent, { CheckboxProps } from "./Checkbox";
+import CheckboxComponent, { type CheckboxProps } from "./Checkbox";
 import { withPadding } from "../../utils/storybook";
-import { Theme } from "../../utils/theme/restyleTheme";
+import { type Theme } from "../../utils/theme/restyleTheme";
 import Box from "../Box";
 
 const meta = {

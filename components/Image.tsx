@@ -1,20 +1,20 @@
 import {
-  BoxProps,
+  type BoxProps,
   color,
-  ColorProps,
+  type ColorProps,
   createBox,
   createRestyleComponent,
   layout,
-  LayoutProps,
+  type LayoutProps,
   spacing,
-  SpacingProps,
+  type SpacingProps,
   visible,
-  VisibleProps,
+  type VisibleProps,
 } from "@shopify/restyle";
-import { Image as ExpoImage, ImageProps as ExpoImageProps } from "expo-image";
+import { Image as ExpoImage, type ImageProps as ExpoImageProps } from "expo-image";
 import Animated from "react-native-reanimated";
 
-import { Theme } from "../utils/theme/restyleTheme";
+import { type Theme } from "../utils/theme/restyleTheme";
 
 type ImageProps = BoxProps<Theme> &
   SpacingProps<Theme> &

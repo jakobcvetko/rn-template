@@ -4,9 +4,9 @@ import { useRouter } from "expo-router";
 import React from "react";
 import { Dimensions } from "react-native";
 
-import { Theme } from "../../utils/theme/restyleTheme";
+import { type Theme } from "../../utils/theme/restyleTheme";
 import Box from "../Box";
-import IconButton, { IconButtonProps } from "../buttons/IconButton";
+import IconButton, { type IconButtonProps } from "../buttons/IconButton";
 import Text from "../text/Text";
 
 const windowWidth = Dimensions.get("window").width;

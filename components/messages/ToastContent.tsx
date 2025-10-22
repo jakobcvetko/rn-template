@@ -2,8 +2,8 @@ import { useTheme } from "@shopify/restyle";
 import CloseIcon from "assets/icons/CloseIcon";
 import React, { useCallback } from "react";
 
-import { ToastVariant } from "../../types";
-import { Theme, ThemeColor } from "../../utils/theme/restyleTheme";
+import { type ToastVariant } from "../../types";
+import { type Theme, type ThemeColor } from "../../utils/theme/restyleTheme";
 import Box from "../Box";
 import IconButton from "../buttons/IconButton";
 import TextButton from "../buttons/TextButton";

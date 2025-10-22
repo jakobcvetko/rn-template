@@ -2,10 +2,10 @@ import { useTheme } from "@shopify/restyle";
 import InfoIcon from "assets/icons/InfoIcon";
 import { useState } from "react";
 
-import InputComponent, { InputProps } from "./Input";
-import { InputType, InputTypeEnum, InputVariant, InputVariantEnum } from "../../types";
+import InputComponent, { type InputProps } from "./Input";
+import { type InputType, InputTypeEnum, type InputVariant, InputVariantEnum } from "../../types";
 import { withPadding } from "../../utils/storybook";
-import { Theme } from "../../utils/theme/restyleTheme";
+import { type Theme } from "../../utils/theme/restyleTheme";
 import Box from "../Box";
 
 const meta = {

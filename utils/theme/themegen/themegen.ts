@@ -1,5 +1,5 @@
 import { spawnSync } from "child_process";
-import css, { Declaration, Rule } from "css";
+import css, { type Declaration, type Rule } from "css";
 import fs from "fs";
 import path from "path";
 

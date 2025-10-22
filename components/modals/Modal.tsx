@@ -1,9 +1,9 @@
 import { useTheme } from "@shopify/restyle";
 import CloseIcon from "assets/icons/CloseIcon";
 import React from "react";
-import { Modal as RNModal, ModalProps as RNModalProps, TouchableWithoutFeedback } from "react-native";
+import { Modal as RNModal, type ModalProps as RNModalProps, TouchableWithoutFeedback } from "react-native";
 
-import { Theme } from "../../utils/theme/restyleTheme";
+import { type Theme } from "../../utils/theme/restyleTheme";
 import Box from "../Box";
 import Pressable from "../Pressable";
 

@@ -1,5 +1,5 @@
-import { Theme, ThemeColor } from "./theme/restyleTheme";
-import { InputVariant } from "../types";
+import { type Theme, type ThemeColor } from "./theme/restyleTheme";
+import { type InputVariant } from "../types";
 
 export const getInputBackgroundColor = (
   theme: Theme,

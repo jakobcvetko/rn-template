@@ -1,16 +1,16 @@
-import { BoxProps, useTheme } from "@shopify/restyle";
+import { type BoxProps, useTheme } from "@shopify/restyle";
 import InfoIcon from "assets/icons/InfoIcon";
-import React, { ReactNode, useCallback, useRef, useState } from "react";
-import { ActivityIndicator, TextInput as RNTextInput } from "react-native";
+import React, { type ReactNode, useCallback, useRef, useState } from "react";
+import { ActivityIndicator, type TextInput as RNTextInput } from "react-native";
 
-import { InputVariant } from "../../types";
+import { type InputVariant } from "../../types";
 import {
   getInputBackgroundColor,
   getInputBorderColor,
   getInputInputColor,
   getInputLabelColor,
 } from "../../utils/inputs";
-import { Theme, ThemeColor } from "../../utils/theme/restyleTheme";
+import { type Theme, type ThemeColor } from "../../utils/theme/restyleTheme";
 import Box from "../Box";
 import Pressable from "../Pressable";
 import TextInput from "../TextInput";

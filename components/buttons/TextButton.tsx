@@ -1,9 +1,9 @@
 import { useTheme } from "@shopify/restyle";
-import React, { ReactElement, cloneElement, useCallback, useState } from "react";
-import { SvgProps } from "react-native-svg";
+import React, { type ReactElement, cloneElement, useCallback, useState } from "react";
+import { type SvgProps } from "react-native-svg";
 
-import { TextButtonVariant } from "../../types";
-import { Theme, ThemeColor } from "../../utils/theme/restyleTheme";
+import { type TextButtonVariant } from "../../types";
+import { type Theme, type ThemeColor } from "../../utils/theme/restyleTheme";
 import Box from "../Box";
 import Pressable from "../Pressable";
 import Text from "../text/Text";

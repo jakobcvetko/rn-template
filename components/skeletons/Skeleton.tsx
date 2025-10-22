@@ -1,7 +1,7 @@
 import { useTheme } from "@shopify/restyle";
 import { LinearGradient } from "expo-linear-gradient";
 import React from "react";
-import { DimensionValue } from "react-native";
+import { type DimensionValue } from "react-native";
 import Animated, {
   useSharedValue,
   withRepeat,
@@ -11,7 +11,7 @@ import Animated, {
   Extrapolation,
 } from "react-native-reanimated";
 
-import { Theme } from "../../utils/theme/restyleTheme";
+import { type Theme } from "../../utils/theme/restyleTheme";
 
 export interface SkeletonProps {
   width?: DimensionValue;

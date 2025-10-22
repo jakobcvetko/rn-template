@@ -1,9 +1,9 @@
 import { useTheme } from "@shopify/restyle";
 import { useState } from "react";
 
-import ToggleComponent, { ToggleProps } from "./Toggle";
+import ToggleComponent, { type ToggleProps } from "./Toggle";
 import { withPadding } from "../../utils/storybook";
-import { Theme } from "../../utils/theme/restyleTheme";
+import { type Theme } from "../../utils/theme/restyleTheme";
 import Box from "../Box";
 
 const meta = {

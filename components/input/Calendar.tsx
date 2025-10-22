@@ -1,9 +1,9 @@
 import { useTheme } from "@shopify/restyle";
 import React from "react";
-import DateTimePicker, { DateType, useDefaultStyles } from "react-native-ui-datepicker";
+import DateTimePicker, { type DateType, useDefaultStyles } from "react-native-ui-datepicker";
 
 import ListItem from "./ListItem";
-import { Theme } from "../../utils/theme/restyleTheme";
+import { type Theme } from "../../utils/theme/restyleTheme";
 import Box from "../Box";
 import TextButton from "../buttons/TextButton";
 import Text from "../text/Text";

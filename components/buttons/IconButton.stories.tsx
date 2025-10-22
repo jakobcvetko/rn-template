@@ -1,10 +1,10 @@
 import { useTheme } from "@shopify/restyle";
 import InfoIcon from "assets/icons/InfoIcon";
 
-import IconButtonComponent, { IconButtonProps } from "./IconButton";
-import { IconButtonSizeEnum, IconButtonSize, IconButtonVariant, IconButtonVariantEnum } from "../../types";
+import IconButtonComponent, { type IconButtonProps } from "./IconButton";
+import { IconButtonSizeEnum, type IconButtonSize, type IconButtonVariant, IconButtonVariantEnum } from "../../types";
 import { withPadding } from "../../utils/storybook";
-import { Theme } from "../../utils/theme/restyleTheme";
+import { type Theme } from "../../utils/theme/restyleTheme";
 import Box from "../Box";
 
 const meta = {

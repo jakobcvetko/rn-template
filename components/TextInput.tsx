@@ -1,16 +1,16 @@
 import {
-  BoxProps,
-  ColorProps,
-  LayoutProps,
-  SpacingProps,
-  VisibleProps,
+  type BoxProps,
+  type ColorProps,
+  type LayoutProps,
+  type SpacingProps,
+  type VisibleProps,
   createBox,
   createRestyleComponent,
 } from "@shopify/restyle";
-import { TextInput as RNTextInput, TextInputProps as RNTextInputProps } from "react-native";
+import { TextInput as RNTextInput, type TextInputProps as RNTextInputProps } from "react-native";
 import Animated from "react-native-reanimated";
 
-import { Theme } from "../utils/theme/restyleTheme";
+import { type Theme } from "../utils/theme/restyleTheme";
 
 type TextInputProps = BoxProps<Theme> &
   SpacingProps<Theme> &

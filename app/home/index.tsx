@@ -1,4 +1,4 @@
-import { NativeStackHeaderProps } from "@react-navigation/native-stack";
+import { type NativeStackHeaderProps } from "@react-navigation/native-stack";
 import { useNavigation, useRouter } from "expo-router";
 import React, { useEffect } from "react";
 

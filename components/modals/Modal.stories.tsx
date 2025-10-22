@@ -2,7 +2,7 @@ import React, { useState } from "react";
 
 import ModalComponent from "./Modal";
 import { ImageOkayModalContent, InputModalContent, TextImageModalContent, TextOnlyModalContent } from "./ModalContent";
-import { ModalContentVariant, ModalContentVariantEnum } from "../../types";
+import { type ModalContentVariant, ModalContentVariantEnum } from "../../types";
 import Box from "../Box";
 import Button from "../buttons/Button";
 

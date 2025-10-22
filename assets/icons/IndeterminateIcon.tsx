@@ -1,5 +1,5 @@
 import * as React from "react";
-import Svg, { SvgProps, Path } from "react-native-svg";
+import Svg, { type SvgProps, Path } from "react-native-svg";
 
 const IndeterminateIcon = (props: SvgProps) => (
   <Svg width={12} height={2} viewBox="0 0 10 2" fill="none" {...props}>
