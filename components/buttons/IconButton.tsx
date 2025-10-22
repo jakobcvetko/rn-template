@@ -1,6 +1,7 @@
 import { useTheme } from "@shopify/restyle";
-import React, { ReactElement, ReactNode, cloneElement, useCallback, useState } from "react";
+import React, { ReactElement, cloneElement, useCallback, useState } from "react";
 import { ActivityIndicator, PressableProps } from "react-native";
+import { SvgProps } from "react-native-svg";
 
 import { IconButtonSize, IconButtonVariant } from "../../types";
 import { Theme, ThemeColor } from "../../utils/theme/restyleTheme";
@@ -11,7 +12,7 @@ const BORDER_WIDTH = 1;
 
 export interface IconButtonProps extends PressableProps {
   onPress: () => void;
-  icon: ReactNode;
+  icon: ReactElement<SvgProps>;
   variant: IconButtonVariant;
   size?: IconButtonSize;
   loading?: boolean;
@@ -107,8 +108,8 @@ const IconButton = ({ variant = "primary", size = "m", icon, disabled, loading, 
       )}
       {icon && !loading && (
         <Box width={24} height={24}>
-          {cloneElement(icon as ReactElement, {
-            style: [{ color: parsableColor }],
+          {cloneElement(icon, {
+            color: parsableColor,
           })}
         </Box>
       )}

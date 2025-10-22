@@ -1,6 +1,7 @@
 import { useTheme } from "@shopify/restyle";
-import React, { ReactElement, ReactNode, cloneElement, useCallback } from "react";
+import React, { ReactElement, cloneElement, useCallback } from "react";
 import { ActivityIndicator } from "react-native";
+import { SvgProps } from "react-native-svg";
 
 import { LoaderPosition, ButtonWidth } from "../../types";
 import { Theme, ThemeColor } from "../../utils/theme/restyleTheme";
@@ -18,8 +19,8 @@ export interface ToggleButtonProps {
   loading?: boolean;
   loaderPosition?: LoaderPosition;
   disabled?: boolean;
-  leftElement?: ReactNode;
-  rightElement?: ReactNode;
+  leftElement?: ReactElement<SvgProps>;
+  rightElement?: ReactElement<SvgProps>;
 }
 
 const ToggleButton = ({
@@ -105,8 +106,8 @@ const ToggleButton = ({
       )}
       {leftElement && !loading && (
         <Box width={24} height={24}>
-          {cloneElement(leftElement as ReactElement, {
-            style: [{ color: labelParsableColor }],
+          {cloneElement(leftElement, {
+            color: labelParsableColor,
           })}
         </Box>
       )}
@@ -115,8 +116,8 @@ const ToggleButton = ({
       </Text>
       {rightElement && !loading && (
         <Box width={24} height={24}>
-          {cloneElement(rightElement as ReactElement, {
-            style: [{ color: labelParsableColor }],
+          {cloneElement(rightElement, {
+            color: labelParsableColor,
           })}
         </Box>
       )}

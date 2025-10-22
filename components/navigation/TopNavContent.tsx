@@ -1,12 +1,12 @@
 import { useTheme } from "@shopify/restyle";
 import ArrowLeftIcon from "assets/icons/ArrowLeftIcon";
 import { useRouter } from "expo-router";
-import React, { ReactNode } from "react";
+import React from "react";
 import { Dimensions } from "react-native";
 
 import { Theme } from "../../utils/theme/restyleTheme";
 import Box from "../Box";
-import IconButton from "../buttons/IconButton";
+import IconButton, { IconButtonProps } from "../buttons/IconButton";
 import Text from "../text/Text";
 
 const windowWidth = Dimensions.get("window").width;
@@ -17,7 +17,7 @@ export const CenterNavContent = ({
 }: {
   routeName: string;
   actions?: {
-    icon: ReactNode;
+    icon: IconButtonProps["icon"];
     onPress: () => void;
   }[];
 }) => {
@@ -55,7 +55,7 @@ export const SideNavContent = ({
 }: {
   routeName: string;
   actions?: {
-    icon: ReactNode;
+    icon: IconButtonProps["icon"];
     onPress: () => void;
   }[];
 }) => {

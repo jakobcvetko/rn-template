@@ -14,7 +14,6 @@ const config: ExpoConfig = {
     backgroundColor: "#ffffff",
   },
   assetBundlePatterns: ["**/*"],
-  newArchEnabled: true, // Change this to "false" if absolutely needed (requires custom dev client)
   ios: {
     supportsTablet: true,
     bundleIdentifier: "", // add iOS bundle identifier

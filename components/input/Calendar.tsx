@@ -1,8 +1,6 @@
 import { useTheme } from "@shopify/restyle";
 import React from "react";
-import DateTimePicker from "react-native-ui-datepicker";
-import { DatePickerSingleProps } from "react-native-ui-datepicker/lib/typescript/src/DateTimePicker";
-import { DateType } from "react-native-ui-datepicker/lib/typescript/src/types";
+import DateTimePicker, { DateType, useDefaultStyles } from "react-native-ui-datepicker";
 
 import ListItem from "./ListItem";
 import { Theme } from "../../utils/theme/restyleTheme";
@@ -16,8 +14,9 @@ export interface CalendarProps {
   label: string;
 }
 
-const Calendar = ({ date, setDate, label, ...rest }: CalendarProps & Partial<DatePickerSingleProps>) => {
+const Calendar = ({ date, setDate, label, ...rest }: CalendarProps & Partial<typeof DateTimePicker>) => {
   const theme = useTheme<Theme>();
+  const defaultStyles = useDefaultStyles();
 
   const handleChange = (change: { date: DateType }) => {
     if (change?.date) {
@@ -44,41 +43,49 @@ const Calendar = ({ date, setDate, label, ...rest }: CalendarProps & Partial<Dat
         mode="single"
         date={date}
         onChange={handleChange}
-        selectedItemColor={theme.colors["interactive-primary-idle"]}
-        dayContainerStyle={{
-          borderRadius: theme.borderRadii["rounding-button-rounding"],
-          padding: theme.spacing["2"],
-        }}
-        displayFullDays
-        monthContainerStyle={{
-          backgroundColor: theme.colors["transparent"],
-          borderWidth: 1,
-          borderColor: theme.colors["elevation-outline-1"],
-          margin: theme.spacing["2"],
-        }}
-        weekDaysTextStyle={{
-          fontSize: theme.textVariants["label-2-default"].fontSize,
-          fontFamily: theme.textVariants["label-2-default"].fontFamily,
-          color: theme.colors["interactive-text-on-bg"],
-        }}
-        calendarTextStyle={{
-          fontSize: theme.textVariants["label-2-default"].fontSize,
-          fontFamily: theme.textVariants["label-2-default"].fontFamily,
-          color: theme.colors["interactive-text-on-bg"],
-        }}
-        weekDaysContainerStyle={{
-          borderBottomWidth: 0,
-          borderTopWidth: 1,
-          paddingTop: theme.spacing["4"],
-        }}
-        headerTextContainerStyle={{
-          marginRight: theme.spacing["2"],
-          backgroundColor: theme.colors["interactive-tertiary-idle"],
-        }}
-        headerTextStyle={{
-          fontSize: theme.textVariants["label-2-prominent-1"].fontSize,
-          fontFamily: theme.textVariants["label-2-prominent-1"].fontFamily,
-          color: theme.colors["interactive-tertiary-on"],
+        showOutsideDays
+        styles={{
+          ...defaultStyles,
+          selected: {
+            ...defaultStyles.selected,
+            backgroundColor: theme.colors["interactive-primary-idle"],
+          },
+          day: {
+            ...defaultStyles.day,
+            borderRadius: theme.borderRadii["rounding-button-rounding"],
+          },
+          day_cell: {
+            ...defaultStyles.day_cell,
+            padding: theme.spacing["2"],
+          },
+          day_label: {
+            ...defaultStyles.day_label,
+            fontSize: theme.textVariants["label-2-default"].fontSize,
+            fontFamily: theme.textVariants["label-2-default"].fontFamily,
+            color: theme.colors["interactive-text-on-bg"],
+          },
+          weekday_label: {
+            ...defaultStyles.weekday_label,
+            fontSize: theme.textVariants["label-2-default"].fontSize,
+            fontFamily: theme.textVariants["label-2-default"].fontFamily,
+            color: theme.colors["interactive-primary-idle"],
+          },
+          weekdays: {
+            ...defaultStyles.weekdays,
+            borderBottomWidth: 0,
+            borderTopWidth: 1,
+          },
+          month: {
+            ...defaultStyles.month,
+            backgroundColor: theme.colors["transparent"],
+            borderWidth: 1,
+            borderColor: theme.colors["elevation-outline-1"],
+            margin: theme.spacing["2"],
+          },
+          header: {
+            marginRight: theme.spacing["2"],
+            backgroundColor: theme.colors["interactive-tertiary-idle"],
+          },
         }}
         {...rest}
       />

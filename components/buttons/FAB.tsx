@@ -1,6 +1,7 @@
 import { useTheme } from "@shopify/restyle";
-import React, { ReactElement, ReactNode, cloneElement, useCallback, useState } from "react";
+import React, { ReactElement, cloneElement, useCallback, useState } from "react";
 import { PressableProps } from "react-native";
+import { SvgProps } from "react-native-svg";
 
 import { FABVariant } from "../../types";
 import { Theme, ThemeColor } from "../../utils/theme/restyleTheme";
@@ -11,7 +12,7 @@ const BORDER_WIDTH = 1;
 
 export interface FABProps extends PressableProps {
   onPress: () => void;
-  icon: ReactNode;
+  icon: ReactElement<SvgProps>;
   variant: FABVariant;
   disabled?: boolean;
 }
@@ -85,8 +86,8 @@ const FAB = ({ variant = "primary", icon, disabled, ...rest }: FABProps) => {
       {...rest}
     >
       <Box width={24} height={24}>
-        {cloneElement(icon as ReactElement, {
-          style: [{ color: parsableColor }],
+        {cloneElement(icon, {
+          color: parsableColor,
         })}
       </Box>
     </Pressable>

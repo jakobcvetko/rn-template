@@ -1,7 +1,10 @@
-import React, { ReactNode } from "react";
+import React from "react";
 
 import { CenterNavContent, SideNavContent } from "./TopNavContent";
 import { TopNavVariant } from "../../types";
+
+import { IconButtonProps } from "@/components/buttons/IconButton";
+
 
 /* 
   Info: if you need access to the TopNav action event handlers, 
@@ -17,7 +20,7 @@ import { TopNavVariant } from "../../types";
 export interface TopNavProps {
   variant: TopNavVariant;
   actions?: {
-    icon: ReactNode;
+    icon: IconButtonProps["icon"];
     onPress: () => void;
   }[];
   title: string;

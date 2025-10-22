@@ -12,7 +12,7 @@ type AnyChildren = PropsWithChildren<any>;
 export const combineProviders = (...components: PropsWithChildren<FC>[]): PropsWithChildren<FC> => {
   return components.reduce(
     (AccumulatedComponents: AnyChildren, CurrentComponent: AnyChildren) => {
-      return ({ children }: AnyChildren): JSX.Element => {
+      return ({ children }: AnyChildren): React.JSX.Element => {
         return (
           <AccumulatedComponents>
             <CurrentComponent>{children}</CurrentComponent>

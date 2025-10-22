@@ -1,5 +1,5 @@
 import axios, { type AxiosInstance, type AxiosRequestConfig, type AxiosResponse } from "axios";
-import { type ZodSchema } from "zod";
+import { ZodType } from "zod";
 
 interface RequestInfo<Res> {
   resSchema: Res;
@@ -43,11 +43,11 @@ export class RestClient {
     );
   }
 
-  public async get<Res extends ZodSchema>(url: string, requestInfo: RequestInfo<Res>, config?: AxiosRequestConfig) {
+  public async get<Res extends ZodType>(url: string, requestInfo: RequestInfo<Res>, config?: AxiosRequestConfig) {
     return this.makeRequest(requestInfo, "get", url, undefined, config);
   }
 
-  public async post<Res extends ZodSchema>(
+  public async post<Res extends ZodType>(
     url: string,
     requestInfo: RequestInfo<Res>,
     data?: any,
@@ -56,7 +56,7 @@ export class RestClient {
     return this.makeRequest(requestInfo, "post", url, data, config);
   }
 
-  public async put<Res extends ZodSchema>(
+  public async put<Res extends ZodType>(
     url: string,
     requestInfo: RequestInfo<Res>,
     data?: any,
@@ -65,11 +65,11 @@ export class RestClient {
     return this.makeRequest(requestInfo, "put", url, data, config);
   }
 
-  public async delete<Res extends ZodSchema>(url: string, requestInfo: RequestInfo<Res>, config?: AxiosRequestConfig) {
+  public async delete<Res extends ZodType>(url: string, requestInfo: RequestInfo<Res>, config?: AxiosRequestConfig) {
     return this.makeRequest(requestInfo, "delete", url, undefined, config);
   }
 
-  private async makeRequest<Res extends ZodSchema>(
+  private async makeRequest<Res extends ZodType>(
     requestInfo: RequestInfo<Res>,
     method: Method,
     url: string,

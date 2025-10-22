@@ -1,5 +1,6 @@
 import { useTheme } from "@shopify/restyle";
-import React, { ReactElement, ReactNode, cloneElement, useCallback, useState } from "react";
+import React, { ReactElement, cloneElement, useCallback, useState } from "react";
+import { SvgProps } from "react-native-svg";
 
 import { TextButtonVariant } from "../../types";
 import { Theme, ThemeColor } from "../../utils/theme/restyleTheme";
@@ -9,7 +10,7 @@ import Text from "../text/Text";
 
 export interface TextButtonProps {
   variant?: TextButtonVariant;
-  icon?: ReactNode;
+  icon?: ReactElement<SvgProps>;
   label: string;
   onPress: () => void;
   disabled?: boolean;
@@ -85,8 +86,8 @@ const TextButton = ({ variant = "primary", icon, label, disabled, ...rest }: Tex
     >
       {icon && (
         <Box width={24} height={24}>
-          {cloneElement(icon as ReactElement, {
-            style: [{ color: theme.colors[iconColor] }],
+          {cloneElement(icon, {
+            color: theme.colors[iconColor],
           })}
         </Box>
       )}

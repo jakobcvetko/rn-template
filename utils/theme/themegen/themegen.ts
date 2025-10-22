@@ -19,8 +19,8 @@ if (!theme.stylesheet) {
 }
 
 const variables = theme.stylesheet.rules
-  .filter((rule: Rule) => rule.type === "rule" && rule.selectors?.[0] === ":root")
-  .flatMap((rule: Rule) => rule.declarations) as Declaration[];
+  .filter((rule): rule is Rule => rule.type === "rule" && rule.selectors?.[0] === ":root")
+  .flatMap((rule) => rule.declarations) as Declaration[];
 
 /* COLOR */
 
