@@ -1,7 +1,6 @@
-import { BottomSheetBackdrop, BottomSheetModal, BottomSheetView } from "@gorhom/bottom-sheet";
+import { BottomSheetBackdrop, BottomSheetModal, BottomSheetView, BottomSheetModalProps } from "@gorhom/bottom-sheet";
 import { useTheme } from "@shopify/restyle";
 import React, { useEffect, useMemo, useRef } from "react";
-import { ModalProps as RNModalProps } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Theme } from "../../utils/theme/restyleTheme";
@@ -9,7 +8,8 @@ import Box from "../Box";
 import TextButton from "../buttons/TextButton";
 import ListItem from "../input/ListItem";
 
-export interface DrawerProps extends RNModalProps {
+export interface DrawerProps extends Omit<BottomSheetModalProps, "children"> {
+  children?: React.ReactNode;
   visible: boolean;
   onClose: () => void;
   primaryActionLabel?: string;
@@ -23,9 +23,11 @@ const Drawer = ({
   onClose,
   children,
   primaryActionLabel,
-  secondaryActionLabel,
+  secondaryActionLabel, 
   onPrimaryActionPress,
   onSecondaryActionPress,
+  stackBehavior = "push",
+  ...rest
 }: DrawerProps) => {
   const insets = useSafeAreaInsets();
   const theme = useTheme<Theme>();
@@ -54,6 +56,7 @@ const Drawer = ({
       snapPoints={snapPoints}
       backdropComponent={BottomSheetBackdrop}
       onDismiss={handleDismiss}
+      stackBehavior={stackBehavior}
       handleIndicatorStyle={{
         backgroundColor: theme.colors["elevation-surface-2"],
       }}
@@ -67,6 +70,7 @@ const Drawer = ({
           handleDismiss();
         }
       }}
+      {...rest}
     >
       <Box justifyContent="space-between" flex={1}>
         <BottomSheetView

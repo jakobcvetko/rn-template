@@ -177,14 +177,15 @@ const Select = ({
 
   return (
     <>
-      <Input
-        label={label}
-        onPress={handleOpenDrawer}
-        placeholder="Select an option"
-        value={parsedSelectedValue}
-        onChangeText={() => null}
-        rightElement={<ArrowDropDownIcon color={parsedInputColor} />}
-      />
+      <Pressable onPress={handleOpenDrawer} pointerEvents="box-only">
+        <Input
+          label={label}
+          placeholder="Select an option"
+          value={parsedSelectedValue}
+          onChangeText={() => null}
+          rightElement={<ArrowDropDownIcon color={parsedInputColor} />}
+        />
+      </Pressable>
       <Drawer
         visible={drawerVisible}
         onClose={handleCloseDrawer}
